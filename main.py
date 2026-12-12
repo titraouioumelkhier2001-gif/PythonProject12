@@ -14,21 +14,6 @@ if __name__ == '__main__':
     print_hi('PyCharm')
 
 # See PyCharm help at https://www.jetbrains.com/help/pycharm/
-"""
-==============================================
- تيطراوي ام الخير
- نظام التنبؤ بالمبيعات
- ML + Deep Learning + التعلم من الأخطاء
-==============================================
- تثبيت المكتبات:
-   pip install streamlit plotly pandas numpy
-   pip install xgboost scikit-learn joblib pillow
-   pip install tensorflow keras
-
- تشغيل:
-   streamlit run app.py
-==============================================
-"""
 
 import os
 import sqlite3
@@ -57,7 +42,7 @@ os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 # ==============================
 DB_PATH    = "retail.db"
 MODELS_DIR = "models"
-LOGO_PATH  = "logo.jpg"
+LOGO_PATH  = "logo.png"
 LOG_PATH   = "error_log.json"
 os.makedirs(MODELS_DIR, exist_ok=True)
 
@@ -105,7 +90,7 @@ COLOR_MAP = {
 # إعدادات الصفحة
 # ==============================
 st.set_page_config(
-    page_title="تيطراوي ام الخير",
+    page_title="Khoukha Stock",
     page_icon="🏪", layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -191,6 +176,11 @@ def init_database():
             n_samples INTEGER, notes TEXT
         );
     """)
+    # إضافة عمود الباركود إذا لم يكن موجوداً
+    try:
+        conn.execute("ALTER TABLE products ADD COLUMN barcode TEXT")
+    except sqlite3.OperationalError:
+        pass  # العمود موجود من قبل
     cur = conn.cursor()
     cur.execute("SELECT COUNT(*) FROM products")
     if cur.fetchone()[0] == 0:
@@ -449,29 +439,47 @@ def train_all_models(df_feat):
 # ==============================
 # نظام التعلم من الأخطاء
 # ==============================
+def _d(x):
+    """توحيد صيغة التاريخ"""
+    return pd.Timestamp(x).strftime("%Y-%m-%d")
+
+
 def log_prediction(product_id, pred_date, predicted, model_used):
     conn = sqlite3.connect(DB_PATH)
     cur  = conn.cursor()
-    cur.execute("""
-        INSERT INTO predictions_log(product_id,date,predicted,model_used)
-        VALUES(?,?,?,?)
-    """, (product_id, str(pred_date), float(predicted), model_used))
+    d = _d(pred_date)
+    cur.execute("""SELECT id, actual FROM predictions_log
+                   WHERE product_id=? AND date=? ORDER BY id DESC LIMIT 1""",
+                (product_id, d))
+    row = cur.fetchone()
+    if row is None:
+        cur.execute("""INSERT INTO predictions_log(product_id,date,predicted,model_used)
+                       VALUES(?,?,?,?)""",
+                    (product_id, d, float(predicted), model_used))
+    elif row[1] is None:      # تنبؤ لم يُقارَن بعد: نحدّثه فقط
+        cur.execute("UPDATE predictions_log SET predicted=?, model_used=? WHERE id=?",
+                    (float(predicted), model_used, row[0]))
     conn.commit()
     conn.close()
 
 
 def update_actual_and_error(product_id, actual_date, actual_value):
+    """يربط المبيعات الفعلية بالتنبؤ ويرجع (المتوقع, الخطأ) أو None"""
     conn = sqlite3.connect(DB_PATH)
     cur  = conn.cursor()
-    cur.execute("""
-        UPDATE predictions_log
-        SET actual=?, error=ABS(predicted-?)
-        WHERE product_id=? AND date=? AND actual IS NULL
-    """, (actual_value, actual_value, product_id, str(actual_date)))
+    cur.execute("""SELECT id, predicted FROM predictions_log
+                   WHERE product_id=? AND date=? ORDER BY id DESC LIMIT 1""",
+                (product_id, _d(actual_date)))
+    row = cur.fetchone()
+    result = None
+    if row:
+        err = abs(row[1] - float(actual_value))
+        cur.execute("UPDATE predictions_log SET actual=?, error=? WHERE id=?",
+                    (float(actual_value), err, row[0]))
+        result = (row[1], err)
     conn.commit()
     conn.close()
-
-
+    return result
 def get_error_analysis():
     conn = sqlite3.connect(DB_PATH)
     try:
@@ -728,15 +736,17 @@ with st.sidebar:
     if os.path.exists(LOGO_PATH):
         st.image(LOGO_PATH, use_container_width=True)
     st.markdown(
-        "<p style='text-align:center;font-size:16px;font-weight:700;"
-        "color:#F1F5F9;margin:4px 0 0'>تيطراوي ام الخير</p>",
+        "<p style='text-align:center;font-size:11px;color:#1E3A8A;"
+        "margin:0 0 12px'>An AI platform for inventory management "
+        "and sales forecasting using machine learning and deep learning.</p>",
         unsafe_allow_html=True
     )
     st.markdown(
-        "<p style='text-align:center;font-size:11px;color:#94A3B8;"
-        "margin:0 0 12px'>ML + Deep Learning</p>",
+        "<p style='text-align:center;font-size:16px;font-weight:700;"
+        "color:#F1F5F9;margin:4px 0 0'>Khoukha Stock</p>",
         unsafe_allow_html=True
     )
+
     st.markdown("---")
 
     page = st.radio(
@@ -779,7 +789,7 @@ with st.sidebar:
 # ==============================
 if page == "🏠 الرئيسية":
     page_header(
-        "🏪 تيطراوي ام الخير",
+         "🏪 Khoukha Stock",
         f"آخر تحديث: {df['date'].max().strftime('%Y-%m-%d')} | "
         f"{df['product_id'].nunique()} منتج | {df['date'].nunique()} يوم | "
         f"النموذج: {model_name}"
@@ -833,7 +843,7 @@ if page == "🏠 الرئيسية":
 # ==============================
 elif page == "📊 التحليل الاستكشافي":
     page_header("📊 التحليل الاستكشافي")
-    tab1, tab2, tab3 = st.tabs(["📅 زمني","📦 مخزون","🗂️ فئات"])
+    tab1, tab2, tab3 = st.tabs(["📥 مبيعات / مشتريات","🆕 منتج جديد","🗑️ حذف منتج"])
 
     with tab1:
         view = st.selectbox("عرض حسب", ["يومي","أسبوعي","شهري"])
@@ -1096,9 +1106,41 @@ elif page == "📋 التقرير الشهري":
         "صافي الربح":"{:,.0f}","هامش الربح%":"{:.1f}%",
     }), use_container_width=True, hide_index=True)
 
-    csv2 = tbl.to_csv(index=False,encoding="utf-8-sig").encode("utf-8-sig")
-    st.download_button("⬇️ تحميل التقرير CSV",csv2,"التقرير_الشهري.csv","text/csv")
+    from io import BytesIO
+    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.utils import get_column_letter
 
+    buf = BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as writer:
+        tbl.to_excel(writer, index=False, sheet_name="التقرير الشهري")
+        ws = writer.sheets["التقرير الشهري"]
+        ws.sheet_view.rightToLeft = True  # اتجاه الورقة من اليمين لليسار
+        ws.freeze_panes = "A2"  # تثبيت صف العناوين
+
+        center = Alignment(horizontal="center", vertical="center")
+        head_fill = PatternFill("solid", fgColor="1E3A8A")
+        for c in ws[1]:
+            c.font = Font(bold=True, color="FFFFFF")
+            c.fill = head_fill
+            c.alignment = center
+
+        for i, col in enumerate(tbl.columns, start=1):
+            ws.column_dimensions[get_column_letter(i)].width = max(14, len(str(col)) + 4)
+
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                c.alignment = center
+                if isinstance(c.value, float):
+                    c.number_format = "#,##0.0"
+                elif isinstance(c.value, int):
+                    c.number_format = "#,##0"
+
+    st.download_button(
+        "⬇️ تحميل التقرير Excel",
+        buf.getvalue(),
+        "التقرير_الشهري.xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
 
 # ==============================
 # 🧠 أداء النماذج
@@ -1252,8 +1294,7 @@ elif page == "⚡ التعلم من الأخطاء":
 # ==============================
 elif page == "➕ إدخال بيانات":
     page_header("➕ إدخال بيانات جديدة")
-    tab1, tab2 = st.tabs(["📥 مبيعات / مشتريات","🆕 منتج جديد"])
-
+    tab1, tab2, tab3 = st.tabs(["📥 مبيعات / مشتريات", "🆕 منتج جديد", "🗑️ حذف منتج"])
     with tab1:
         c1,c2 = st.columns(2)
         with c1:
@@ -1315,3 +1356,22 @@ elif page == "➕ إدخال بيانات":
                 st.rerun()
             else:
                 alert("⚠️ يرجى إدخال اسم المنتج", "red")
+
+    with tab3:
+        if "deleted_msg" in st.session_state:
+            alert(st.session_state.pop("deleted_msg"), "green")
+
+        sel_d = st.selectbox("المنتج المراد حذفه", products["name"].tolist(), key="dp")
+        pid_d = int(products[products["name"] == sel_d]["id"].values[0])
+
+        alert("⚠️ الحذف نهائي: يُحذف المنتج مع كل مبيعاته ومشترياته ومخزونه وسجل أخطائه.", "red")
+        ok = st.checkbox("أؤكد أني أريد حذف هذا المنتج نهائياً", key="del_ok")
+
+        if st.button("🗑️ حذف المنتج"):
+            if ok:
+                delete_product(pid_d)
+                st.cache_data.clear()
+                st.session_state["deleted_msg"] = f"✅ تم حذف المنتج: {sel_d}"
+                st.rerun()
+            else:
+                alert("⚠️ ضع علامة التأكيد أولاً", "orange")
