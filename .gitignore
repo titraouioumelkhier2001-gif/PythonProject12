@@ -1,0 +1,9 @@
+﻿.venv/
+.idea/
+__pycache__/
+retail.db
+retailold.db
+test_check.db
+models/
+error_log.json
+h

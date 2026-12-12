@@ -86,6 +86,223 @@ COLOR_MAP = {
     "🟡 تحذير":"#CA8A04","🟢 آمن":"#16A34A",
 }
 
+
+# ==============================
+# اللغات
+# ==============================
+LANGS = {"العربية": "ar", "Français": "fr", "English": "en"}
+
+PAGES = ["🏠 الرئيسية", "📊 التحليل الاستكشافي", "🔮 التنبؤ بالمبيعات",
+         "🛒 قرار الشراء", "📋 التقرير الشهري",
+         "🧠 أداء النماذج", "⚡ التعلم من الأخطاء", "➕ إدخال بيانات"]
+
+PAGE_LABELS = {
+    "🏠 الرئيسية":            {"ar": "🏠 الرئيسية",           "fr": "🏠 Accueil",                "en": "🏠 Home"},
+    "📊 التحليل الاستكشافي":  {"ar": "📊 التحليل الاستكشافي", "fr": "📊 Analyse exploratoire",   "en": "📊 Exploratory analysis"},
+    "🔮 التنبؤ بالمبيعات":    {"ar": "🔮 التنبؤ بالمبيعات",   "fr": "🔮 Prévision des ventes",   "en": "🔮 Sales forecasting"},
+    "🛒 قرار الشراء":         {"ar": "🛒 قرار الشراء",        "fr": "🛒 Décision d'achat",       "en": "🛒 Purchase decision"},
+    "📋 التقرير الشهري":      {"ar": "📋 التقرير الشهري",     "fr": "📋 Rapport mensuel",        "en": "📋 Monthly report"},
+    "🧠 أداء النماذج":        {"ar": "🧠 أداء النماذج",       "fr": "🧠 Performance des modèles", "en": "🧠 Model performance"},
+    "⚡ التعلم من الأخطاء":   {"ar": "⚡ التعلم من الأخطاء",  "fr": "⚡ Apprentissage des erreurs", "en": "⚡ Learning from errors"},
+    "➕ إدخال بيانات":        {"ar": "➕ إدخال بيانات",       "fr": "➕ Saisie des données",     "en": "➕ Data entry"},
+}
+
+TR = {
+    "⚙️ إعدادات":            {"fr": "⚙️ Paramètres",            "en": "⚙️ Settings"},
+    "هامش الأمان":            {"fr": "Marge de sécurité",        "en": "Safety margin"},
+    "حد التراكم":             {"fr": "Seuil de surstock",        "en": "Overstock threshold"},
+    "وقت التوريد (أيام)":     {"fr": "Délai de livraison (jours)", "en": "Lead time (days)"},
+    "🤖 النموذج الحالي":      {"fr": "🤖 Modèle actuel",         "en": "🤖 Current model"},
+    "🔄 إعادة تدريب الآن":    {"fr": "🔄 Réentraîner maintenant", "en": "🔄 Retrain now"},
+    "جارٍ إعادة التدريب...":  {"fr": "Réentraînement en cours...", "en": "Retraining..."},
+    "✅ تم إعادة التدريب!":   {"fr": "✅ Réentraînement terminé !", "en": "✅ Retraining done!"},
+    "⚠️ خطأ متراكم":          {"fr": "⚠️ Erreur cumulée",        "en": "⚠️ Accumulated error"},
+    "يُنصح بإعادة التدريب":   {"fr": "Réentraînement conseillé", "en": "Retraining recommended"},
+}
+
+
+def tr(text):
+    lang = LANGS.get(st.session_state.get("lang_name", "العربية"), "ar")
+    if lang == "ar":
+        return text
+    return TR.get(text, {}).get(lang, text)
+
+
+TR.update({
+    "آخر تحديث":   {"fr": "Dernière mise à jour", "en": "Last update"},
+    "منتج":        {"fr": "produits",             "en": "products"},
+    "يوم":         {"fr": "jours",                "en": "days"},
+    "النموذج":     {"fr": "Modèle",               "en": "Model"},
+    "⚠️ النموذج يحتاج إعادة تدريب — متوسط الخطأ الأخير":
+                   {"fr": "⚠️ Le modèle doit être réentraîné — erreur moyenne récente",
+                    "en": "⚠️ The model needs retraining — recent average error"},
+    "إجمالي المبيعات":   {"fr": "Ventes totales",        "en": "Total sales"},
+    "وحدة 2024":         {"fr": "unités 2024",           "en": "units 2024"},
+    "إجمالي الإيرادات":  {"fr": "Chiffre d'affaires",    "en": "Total revenue"},
+    "د.ج 2024":          {"fr": "DA 2024",               "en": "DZD 2024"},
+    "أيام نفاذ المخزون": {"fr": "Jours de rupture",      "en": "Stockout days"},
+    "يوم × منتج":        {"fr": "jour × produit",        "en": "day × product"},
+    "أيام تراكم المخزون": {"fr": "Jours de surstock",    "en": "Overstock days"},
+    "📈 تطور المبيعات اليومية": {"fr": "📈 Évolution des ventes quotidiennes",
+                                "en": "📈 Daily sales trend"},
+    "🏆 أفضل 10 منتجات":        {"fr": "🏆 Top 10 produits", "en": "🏆 Top 10 products"},
+    "📦 الإيرادات حسب الفئة":   {"fr": "📦 Revenus par catégorie",
+                                "en": "📦 Revenue by category"},
+    "🚨 تنبيهات المخزون":       {"fr": "🚨 Alertes de stock", "en": "🚨 Stock alerts"},
+    "مخزون منخفض": {"fr": "stock faible", "en": "low stock"},
+    "تراكم":       {"fr": "surstock",     "en": "overstock"},
+    "وحدة":        {"fr": "unités",       "en": "units"},
+    "✅ جميع المنتجات في حالة آمنة": {"fr": "✅ Tous les produits sont en situation sûre",
+                                    "en": "✅ All products are in a safe state"},
+    "التاريخ":     {"fr": "Date",         "en": "Date"},
+    "المبيعات":    {"fr": "Ventes",       "en": "Sales"},
+    "المنتج":      {"fr": "Produit",      "en": "Product"},
+})
+
+TR.update({
+    # المنتجات
+    "حليب": {"fr": "Lait", "en": "Milk"},
+    "خبز": {"fr": "Pain", "en": "Bread"},
+    "سكر": {"fr": "Sucre", "en": "Sugar"},
+    "أرز": {"fr": "Riz", "en": "Rice"},
+    "مكرونة": {"fr": "Pâtes", "en": "Pasta"},
+    "زيت": {"fr": "Huile", "en": "Oil"},
+    "بيض": {"fr": "Œufs", "en": "Eggs"},
+    "جبن": {"fr": "Fromage", "en": "Cheese"},
+    "لبن": {"fr": "Lben", "en": "Buttermilk"},
+    "دجاج": {"fr": "Poulet", "en": "Chicken"},
+    "لحم": {"fr": "Viande", "en": "Meat"},
+    "بطاطا": {"fr": "Pommes de terre", "en": "Potatoes"},
+    "طماطم": {"fr": "Tomates", "en": "Tomatoes"},
+    "بصل": {"fr": "Oignons", "en": "Onions"},
+    "تفاح": {"fr": "Pommes", "en": "Apples"},
+    "موز": {"fr": "Bananes", "en": "Bananas"},
+    "برتقال": {"fr": "Oranges", "en": "Oranges"},
+    "تمر": {"fr": "Dattes", "en": "Dates"},
+    "شاي": {"fr": "Thé", "en": "Tea"},
+    "قهوة": {"fr": "Café", "en": "Coffee"},
+    "عصير": {"fr": "Jus", "en": "Juice"},
+    "مياه": {"fr": "Eau", "en": "Water"},
+    "شوكولاتة": {"fr": "Chocolat", "en": "Chocolate"},
+    "بسكويت": {"fr": "Biscuits", "en": "Biscuits"},
+    "عسل": {"fr": "Miel", "en": "Honey"},
+    "ملح": {"fr": "Sel", "en": "Salt"},
+    "فلفل": {"fr": "Poivre", "en": "Pepper"},
+    "كمون": {"fr": "Cumin", "en": "Cumin"},
+    "صلصة": {"fr": "Sauce", "en": "Sauce"},
+    "تونة": {"fr": "Thon", "en": "Tuna"},
+    # الفئات
+    "ألبان": {"fr": "Produits laitiers", "en": "Dairy"},
+    "مخبوزات": {"fr": "Boulangerie", "en": "Bakery"},
+    "مواد أساسية": {"fr": "Produits de base", "en": "Staples"},
+    "لحوم": {"fr": "Viandes", "en": "Meats"},
+    "خضر": {"fr": "Légumes", "en": "Vegetables"},
+    "فواكه": {"fr": "Fruits", "en": "Fruits"},
+    "مشروبات": {"fr": "Boissons", "en": "Beverages"},
+    "حلويات": {"fr": "Confiseries", "en": "Sweets"},
+    "توابل": {"fr": "Épices", "en": "Spices"},
+    "معلبات": {"fr": "Conserves", "en": "Canned goods"},
+})
+
+TR.update({
+    "📊 التحليل الاستكشافي": {"fr": "📊 Analyse exploratoire", "en": "📊 Exploratory analysis"},
+    "📅 زمني":   {"fr": "📅 Temporel",    "en": "📅 Time"},
+    "📦 مخزون":  {"fr": "📦 Stock",       "en": "📦 Inventory"},
+    "🗂️ فئات":   {"fr": "🗂️ Catégories",  "en": "🗂️ Categories"},
+    "عرض حسب":   {"fr": "Afficher par",   "en": "View by"},
+    "يومي":      {"fr": "Quotidien",      "en": "Daily"},
+    "أسبوعي":    {"fr": "Hebdomadaire",   "en": "Weekly"},
+    "شهري":      {"fr": "Mensuel",        "en": "Monthly"},
+    "الشهر":     {"fr": "Mois",           "en": "Month"},
+    "متوسط المبيعات حسب يوم الأسبوع": {"fr": "Ventes moyennes par jour de la semaine",
+                                       "en": "Average sales by day of the week"},
+    "الاثنين":   {"fr": "Lundi",    "en": "Monday"},
+    "الثلاثاء":  {"fr": "Mardi",    "en": "Tuesday"},
+    "الأربعاء":  {"fr": "Mercredi", "en": "Wednesday"},
+    "الخميس":    {"fr": "Jeudi",    "en": "Thursday"},
+    "الجمعة":    {"fr": "Vendredi", "en": "Friday"},
+    "السبت":     {"fr": "Samedi",   "en": "Saturday"},
+    "الأحد":     {"fr": "Dimanche", "en": "Sunday"},
+    "أيام نفاذ المخزون شهرياً":  {"fr": "Jours de rupture par mois",  "en": "Monthly stockout days"},
+    "أيام تراكم المخزون شهرياً": {"fr": "Jours de surstock par mois", "en": "Monthly overstock days"},
+    "تطور المخزون لمنتج محدد":   {"fr": "Évolution du stock d'un produit",
+                                  "en": "Stock trend for a product"},
+    "المخزون":   {"fr": "Stock",    "en": "Stock"},
+    "الإيراد وأيام النفاذ حسب الفئة": {"fr": "Revenus et jours de rupture par catégorie",
+                                       "en": "Revenue and stockout days by category"},
+    "الإيراد":       {"fr": "Revenu",           "en": "Revenue"},
+    "أيام النفاذ":   {"fr": "Jours de rupture", "en": "Stockout days"},
+    "الفئة":         {"fr": "Catégorie",        "en": "Category"},
+    # الأشهر
+    "يناير": {"fr": "Janvier",   "en": "January"},
+    "فبراير": {"fr": "Février",  "en": "February"},
+    "مارس":  {"fr": "Mars",      "en": "March"},
+    "أبريل": {"fr": "Avril",     "en": "April"},
+    "مايو":  {"fr": "Mai",       "en": "May"},
+    "يونيو": {"fr": "Juin",      "en": "June"},
+    "يوليو": {"fr": "Juillet",   "en": "July"},
+    "أغسطس": {"fr": "Août",      "en": "August"},
+    "سبتمبر": {"fr": "Septembre", "en": "September"},
+    "أكتوبر": {"fr": "Octobre",  "en": "October"},
+    "نوفمبر": {"fr": "Novembre", "en": "November"},
+    "ديسمبر": {"fr": "Décembre", "en": "December"},
+})
+
+TR.update({
+    "🔮 التنبؤ بالمبيعات":          {"fr": "🔮 Prévision des ventes", "en": "🔮 Sales forecasting"},
+    "النموذج المستخدم":             {"fr": "Modèle utilisé",          "en": "Model used"},
+    "مع تصحيح الأخطاء التكيفي":     {"fr": "avec correction adaptative des erreurs",
+                                     "en": "with adaptive error correction"},
+    "اختر منتجاً":                  {"fr": "Choisir un produit",      "en": "Select a product"},
+    "🧠 تصحيح الخطأ التكيفي مُطبَّق": {"fr": "🧠 Correction adaptative appliquée",
+                                       "en": "🧠 Adaptive correction applied"},
+    "وحدة/يوم":                     {"fr": "unités/jour",             "en": "units/day"},
+    "(بناءً على الأخطاء السابقة)":  {"fr": "(selon les erreurs passées)",
+                                     "en": "(based on past errors)"},
+    "🔴 خطر نفاذ": {"fr": "🔴 Risque de rupture", "en": "🔴 Stockout risk"},
+    "🟠 تراكم":    {"fr": "🟠 Surstock",          "en": "🟠 Overstock"},
+    "🟡 تحذير":    {"fr": "🟡 Attention",         "en": "🟡 Warning"},
+    "🟢 آمن":      {"fr": "🟢 Sûr",               "en": "🟢 Safe"},
+    "التوقع":      {"fr": "Prévision",            "en": "Forecast"},
+    "الفجوة":      {"fr": "Écart",                "en": "Gap"},
+    "المخزون الحالي": {"fr": "Stock actuel",      "en": "Current stock"},
+    "إجمالي التوقع":  {"fr": "Prévision totale",  "en": "Total forecast"},
+    "7 أيام":         {"fr": "7 jours",           "en": "7 days"},
+    "متوسط يومي":     {"fr": "Moyenne quotidienne", "en": "Daily average"},
+    "تصحيح الخطأ":    {"fr": "Correction d'erreur", "en": "Error correction"},
+    "وحدة تكيفي":     {"fr": "unités adaptatif",  "en": "adaptive units"},
+    "التوقع اليومي":  {"fr": "Prévision quotidienne", "en": "Daily forecast"},
+    "المخزون ÷ 7":    {"fr": "Stock ÷ 7",         "en": "Stock ÷ 7"},
+    "مقارنة جميع المنتجات": {"fr": "Comparaison de tous les produits",
+                             "en": "Comparison of all products"},
+    "جارٍ الحساب...":  {"fr": "Calcul en cours...", "en": "Calculating..."},
+    "التوقع 7 أيام":   {"fr": "Prévision 7 jours",  "en": "7-day forecast"},
+    "الحالة":          {"fr": "Statut",             "en": "Status"},
+    "ي":               {"fr": "J",                  "en": "D"},
+})
+
+
+TR.update({
+    "🛒 قرار الشراء الذكي":   {"fr": "🛒 Décision d'achat intelligente", "en": "🛒 Smart purchase decision"},
+    "إجمالي الطلبات":         {"fr": "Total des commandes", "en": "Total orders"},
+    "إجمالي التكلفة":         {"fr": "Coût total",          "en": "Total cost"},
+    "خسائر النفاذ":           {"fr": "Pertes de rupture",   "en": "Stockout losses"},
+    "منتجات عاجلة":           {"fr": "Produits urgents",    "en": "Urgent products"},
+    "د.ج":                    {"fr": "DA",                  "en": "DZD"},
+    "فلترة حسب الأولوية":     {"fr": "Filtrer par priorité", "en": "Filter by priority"},
+    "الكمية المطلوب طلبها":   {"fr": "Quantité à commander", "en": "Quantity to order"},
+    "⬇️ تحميل جدول القرارات CSV": {"fr": "⬇️ Télécharger les décisions CSV",
+                                  "en": "⬇️ Download decisions CSV"},
+    "🔴 عاجل جداً": {"fr": "🔴 Très urgent", "en": "🔴 Very urgent"},
+    "🟡 مطلوب":     {"fr": "🟡 Requis",      "en": "🟡 Required"},
+    "السعر":          {"fr": "Prix",              "en": "Price"},
+    "الكمية للطلب":   {"fr": "Qté à commander",   "en": "Order qty"},
+    "التكلفة":        {"fr": "Coût",              "en": "Cost"},
+    "خسارة النفاذ":   {"fr": "Perte de rupture",  "en": "Stockout loss"},
+    "تكلفة التراكم":  {"fr": "Coût de surstock",  "en": "Overstock cost"},
+    "الأولوية":       {"fr": "Priorité",          "en": "Priority"},
+})
+
 # ==============================
 # إعدادات الصفحة
 # ==============================
@@ -709,6 +926,241 @@ def alert(text, level="green"):
     st.markdown(f'<div class="alert-box alert-{level}">{text}</div>',
                 unsafe_allow_html=True)
 
+TR.update({
+    "المجموع":                      {"fr": "Total",                     "en": "Total"},
+    "جدول قرارات الشراء":           {"fr": "Décisions d'achat",         "en": "Purchase decisions"},
+    "⬇️ تحميل جدول القرارات Excel": {"fr": "⬇️ Télécharger les décisions Excel",
+                                     "en": "⬇️ Download decisions Excel"},
+})
+
+TR.update({
+    "📋 التقرير الشهري":          {"fr": "📋 Rapport mensuel",       "en": "📋 Monthly report"},
+    "التقرير الشهري":             {"fr": "Rapport mensuel",          "en": "Monthly report"},
+    "إجمالي خسارة النفاذ":        {"fr": "Pertes de rupture totales", "en": "Total stockout loss"},
+    "إجمالي تكلفة التراكم":       {"fr": "Coût de surstock total",   "en": "Total overstock cost"},
+    "تطور المبيعات والمخزون شهرياً": {"fr": "Évolution mensuelle des ventes et du stock",
+                                      "en": "Monthly sales and stock trend"},
+    "متوسط المخزون":              {"fr": "Stock moyen",              "en": "Average stock"},
+    "أيام التراكم":               {"fr": "Jours de surstock",        "en": "Overstock days"},
+    "أيام النفاذ والتراكم شهرياً": {"fr": "Jours de rupture et de surstock par mois",
+                                    "en": "Monthly stockout and overstock days"},
+    "الإيراد / الربح / الخسائر (×1000)": {"fr": "Revenu / Bénéfice / Pertes (×1000)",
+                                          "en": "Revenue / Profit / Losses (×1000)"},
+    "صافي الربح":                 {"fr": "Bénéfice net",             "en": "Net profit"},
+    "الخسائر":                    {"fr": "Pertes",                   "en": "Losses"},
+    "هامش الربح الشهري %":        {"fr": "Marge bénéficiaire mensuelle %", "en": "Monthly profit margin %"},
+    "هامش الربح%":                {"fr": "Marge %",                  "en": "Margin %"},
+    "⬇️ تحميل التقرير Excel":     {"fr": "⬇️ Télécharger le rapport Excel", "en": "⬇️ Download report Excel"},
+})
+
+TR.update({
+    "🧠 أداء النماذج":   {"fr": "🧠 Performance des modèles", "en": "🧠 Model performance"},
+    "مقارنة بين ML + Deep Learning + SVM": {"fr": "Comparaison entre ML + Deep Learning + SVM",
+                                            "en": "Comparison of ML + Deep Learning + SVM"},
+    "مقارنة النماذج":    {"fr": "Comparaison des modèles",    "en": "Model comparison"},
+    "✅ النموذج المختار": {"fr": "✅ Modèle choisi",           "en": "✅ Selected model"},
+    "(أقل MAE)":         {"fr": "(MAE le plus faible)",       "en": "(lowest MAE)"},
+    "مقارنة MAE بين النماذج (أقل = أفضل)": {"fr": "Comparaison du MAE entre modèles (plus bas = mieux)",
+                                            "en": "MAE comparison between models (lower = better)"},
+    "مقارنة R² بين النماذج (أعلى = أفضل)": {"fr": "Comparaison du R² entre modèles (plus haut = mieux)",
+                                            "en": "R² comparison between models (higher = better)"},
+    "سجل إصدارات النموذج":     {"fr": "Historique des versions du modèle", "en": "Model version history"},
+    "لا توجد إصدارات مسجّلة بعد": {"fr": "Aucune version enregistrée pour l'instant",
+                                    "en": "No versions recorded yet"},
+    "إعادة تدريب يدوي":        {"fr": "Réentraînement manuel",   "en": "Manual retraining"},
+    "🔄 إعادة تدريب جميع النماذج من الصفر": {"fr": "🔄 Réentraîner tous les modèles à zéro",
+                                              "en": "🔄 Retrain all models from scratch"},
+    "✅ تم إعادة التدريب! أفضل نموذج": {"fr": "✅ Réentraînement terminé ! Meilleur modèle",
+                                        "en": "✅ Retraining done! Best model"},
+    "الإصدار":        {"fr": "Version",            "en": "Version"},
+    "عدد العينات":    {"fr": "Nb d'échantillons",  "en": "Samples"},
+    "ملاحظات":        {"fr": "Notes",              "en": "Notes"},
+    "تاريخ التدريب":  {"fr": "Date d'entraînement", "en": "Trained at"},
+    "أفضل نموذج":     {"fr": "Meilleur modèle",    "en": "Best model"},
+})
+
+TR.update({
+    "⚡ نظام التعلم من الأخطاء": {"fr": "⚡ Système d'apprentissage des erreurs",
+                                 "en": "⚡ Error learning system"},
+    "تتبع التنبؤات والأخطاء وإعادة التدريب التكيفي": {
+        "fr": "Suivi des prévisions, des erreurs et du réentraînement adaptatif",
+        "en": "Tracking predictions, errors and adaptive retraining"},
+    "لا توجد بيانات أخطاء بعد. قم بإدخال بيانات فعلية لمقارنتها بالتنبؤات.": {
+        "fr": "Aucune donnée d'erreur pour l'instant. Saisissez des ventes réelles pour les comparer aux prévisions.",
+        "en": "No error data yet. Enter actual sales to compare them with the predictions."},
+    "متوسط الخطأ (MAE)": {"fr": "Erreur moyenne (MAE)", "en": "Mean error (MAE)"},
+    "أكبر خطأ":          {"fr": "Plus grande erreur",   "en": "Largest error"},
+    "أصغر خطأ":          {"fr": "Plus petite erreur",   "en": "Smallest error"},
+    "عدد التنبؤات":      {"fr": "Nombre de prévisions", "en": "Number of predictions"},
+    "سجل":               {"fr": "enregistrements",      "en": "records"},
+    "⚠️ الخطأ الأخير":   {"fr": "⚠️ Erreur récente",    "en": "⚠️ Recent error"},
+    "تجاوز الحد. يُنصح بإعادة التدريب!": {"fr": "a dépassé le seuil. Réentraînement conseillé !",
+                                          "en": "exceeded the limit. Retraining is recommended!"},
+    "✅ النموذج يعمل بشكل جيد — متوسط الخطأ الأخير": {
+        "fr": "✅ Le modèle fonctionne bien — erreur moyenne récente",
+        "en": "✅ The model works well — recent average error"},
+    "تطور الخطأ عبر الزمن لكل منتج": {"fr": "Évolution de l'erreur dans le temps par produit",
+                                      "en": "Error trend over time by product"},
+    "الفعلي مقابل المتوقع": {"fr": "Réel vs prévu",  "en": "Actual vs predicted"},
+    "فعلي":               {"fr": "Réel",              "en": "Actual"},
+    "متوقع":              {"fr": "Prévu",             "en": "Predicted"},
+    "أكثر المنتجات خطأً": {"fr": "Produits les plus erronés", "en": "Products with the most error"},
+    "متوسط الخطأ لكل منتج": {"fr": "Erreur moyenne par produit", "en": "Mean error per product"},
+    "الخطأ":              {"fr": "Erreur",            "en": "Error"},
+    "النموذج المستعمل":   {"fr": "Modèle utilisé",    "en": "Model used"},
+    "إدخال قيمة فعلية لتصحيح التنبؤ": {"fr": "Saisir une valeur réelle pour corriger la prévision",
+                                       "en": "Enter an actual value to correct the prediction"},
+    "تاريخ التنبؤ":       {"fr": "Date de la prévision", "en": "Prediction date"},
+    "المبيعات الفعلية":   {"fr": "Ventes réelles",    "en": "Actual sales"},
+    "✅ تسجيل القيمة الفعلية": {"fr": "✅ Enregistrer la valeur réelle", "en": "✅ Save actual value"},
+    "✅ تم تسجيل القيمة الفعلية لـ": {"fr": "✅ Valeur réelle enregistrée pour",
+                                      "en": "✅ Actual value saved for"},
+    "بتاريخ":             {"fr": "à la date du",      "en": "on"},
+    "⚠️ لا يوجد تنبؤ مسجّل لهذا المنتج في هذا التاريخ": {
+        "fr": "⚠️ Aucune prévision enregistrée pour ce produit à cette date",
+        "en": "⚠️ No prediction recorded for this product on this date"},
+})
+
+def ensure_barcode_column():
+    """إضافة عمود الباركود إذا لم يكن موجوداً"""
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        conn.execute("ALTER TABLE products ADD COLUMN barcode TEXT")
+        conn.commit()
+    except sqlite3.OperationalError:
+        pass
+    conn.close()
+
+
+def find_product_by_barcode(code):
+    conn = sqlite3.connect(DB_PATH)
+    cur  = conn.cursor()
+    cur.execute("SELECT id FROM products WHERE barcode=?", (str(code).strip(),))
+    row = cur.fetchone()
+    conn.close()
+    return row[0] if row else None
+
+
+def set_barcode(pid, code):
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute("UPDATE products SET barcode=? WHERE id=?", (str(code).strip(), pid))
+    conn.commit()
+    conn.close()
+
+
+TR.update({
+    "➕ إدخال البيانات":        {"fr": "➕ Saisie des données",   "en": "➕ Data entry"},
+    "📥 مبيعات / مشتريات":      {"fr": "📥 Ventes / Achats",      "en": "📥 Sales / Purchases"},
+    "🆕 منتج جديد":             {"fr": "🆕 Nouveau produit",      "en": "🆕 New product"},
+    "🗑️ حذف منتج":              {"fr": "🗑️ Supprimer un produit", "en": "🗑️ Delete a product"},
+    "🔖 الباركود (اختياري)":    {"fr": "🔖 Code-barres (facultatif)", "en": "🔖 Barcode (optional)"},
+    "اكتب الرقم أو مرّر الماسح الضوئي ثم Enter": {
+        "fr": "Saisissez le numéro ou utilisez le lecteur, puis Entrée",
+        "en": "Type the number or use the scanner, then press Enter"},
+    "✅ تم التعرف على المنتج":  {"fr": "✅ Produit reconnu",      "en": "✅ Product recognized"},
+    "⚠️ هذا الباركود غير مرتبط بأي منتج. اختر المنتج ثم اربطه.": {
+        "fr": "⚠️ Ce code-barres n'est lié à aucun produit. Choisissez le produit puis liez-le.",
+        "en": "⚠️ This barcode is not linked to any product. Choose the product, then link it."},
+    "🔗 ربط الباركود بهذا المنتج": {"fr": "🔗 Lier le code-barres à ce produit",
+                                    "en": "🔗 Link barcode to this product"},
+    "✅ تم ربط الباركود بالمنتج": {"fr": "✅ Code-barres lié au produit", "en": "✅ Barcode linked to product"},
+    "كمية المبيعات":   {"fr": "Quantité vendue",   "en": "Quantity sold"},
+    "كمية الشراء":     {"fr": "Quantité achetée",  "en": "Quantity purchased"},
+    "💾 حفظ البيانات": {"fr": "💾 Enregistrer",    "en": "💾 Save data"},
+    "✅ تم الحفظ":     {"fr": "✅ Enregistré",     "en": "✅ Saved"},
+    "تم تسجيله في التعلم من الأخطاء": {"fr": "enregistré dans l'apprentissage des erreurs",
+                                       "en": "recorded in error learning"},
+    "لا يوجد تنبؤ مسجّل لهذا اليوم، لذلك لم يُسجَّل خطأ.": {
+        "fr": "Aucune prévision enregistrée pour ce jour, donc aucune erreur n'a été calculée.",
+        "en": "No prediction was recorded for this day, so no error was calculated."},
+    "⚠️ الخطأ المتراكم":   {"fr": "⚠️ Erreur cumulée", "en": "⚠️ Accumulated error"},
+    "مرتفع، يُنصح بإعادة التدريب.": {"fr": "élevée, réentraînement conseillé.",
+                                     "en": "high, retraining is recommended."},
+    "اسم المنتج":         {"fr": "Nom du produit",       "en": "Product name"},
+    "السعر (د.ج)":        {"fr": "Prix (DA)",            "en": "Price (DZD)"},
+    "المخزون الابتدائي":  {"fr": "Stock initial",        "en": "Initial stock"},
+    "➕ إضافة المنتج":    {"fr": "➕ Ajouter le produit", "en": "➕ Add product"},
+    "✅ تم إضافة المنتج": {"fr": "✅ Produit ajouté",     "en": "✅ Product added"},
+    "⚠️ يرجى إدخال اسم المنتج": {"fr": "⚠️ Veuillez saisir le nom du produit",
+                                 "en": "⚠️ Please enter the product name"},
+    "⚠️ هذا الباركود مستعمل لمنتج آخر": {"fr": "⚠️ Ce code-barres est déjà utilisé par un autre produit",
+                                         "en": "⚠️ This barcode is already used by another product"},
+    "المنتج المراد حذفه": {"fr": "Produit à supprimer", "en": "Product to delete"},
+    "⚠️ الحذف نهائي: يُحذف المنتج مع كل مبيعاته ومشترياته ومخزونه وسجل أخطائه.": {
+        "fr": "⚠️ Suppression définitive : le produit est supprimé avec ses ventes, achats, stock et historique d'erreurs.",
+        "en": "⚠️ Deletion is permanent: the product is removed with its sales, purchases, stock and error history."},
+    "أؤكد أني أريد حذف هذا المنتج نهائياً": {"fr": "Je confirme vouloir supprimer ce produit définitivement",
+                                             "en": "I confirm I want to delete this product permanently"},
+    "🗑️ حذف المنتج":      {"fr": "🗑️ Supprimer le produit", "en": "🗑️ Delete product"},
+    "✅ تم حذف المنتج":   {"fr": "✅ Produit supprimé",      "en": "✅ Product deleted"},
+    "⚠️ ضع علامة التأكيد أولاً": {"fr": "⚠️ Cochez d'abord la confirmation",
+                                  "en": "⚠️ Tick the confirmation first"},
+})
+
+
+def to_excel_bytes(data, sheet_name="Sheet1", total_cols=()):
+    """تحويل جدول إلى ملف Excel منظم"""
+    from io import BytesIO
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.utils import get_column_letter
+
+    sheet_name = sheet_name[:31]
+    buf = BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as writer:
+        data.to_excel(writer, index=False, sheet_name=sheet_name)
+        ws = writer.sheets[sheet_name]
+        ws.sheet_view.rightToLeft = (st.session_state.get("lang", "ar") == "ar")
+        ws.freeze_panes = "A2"
+        ws.auto_filter.ref = ws.dimensions
+
+        center = Alignment(horizontal="center", vertical="center")
+        thin   = Side(style="thin", color="D1D5DB")
+        border = Border(left=thin, right=thin, top=thin, bottom=thin)
+
+        # صف العناوين
+        for c in ws[1]:
+            c.font = Font(bold=True, color="FFFFFF")
+            c.fill = PatternFill("solid", fgColor="1E3A8A")
+            c.alignment = center
+            c.border = border
+
+        # تلوين الأولوية + تنسيق الأرقام
+        fills = {"🔴": "FEE2E2", "🟡": "FEF9C3", "🟠": "FFEDD5", "🟢": "DCFCE7"}
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                c.alignment = center
+                c.border = border
+                if isinstance(c.value, float):
+                    c.number_format = "#,##0.0"
+                elif isinstance(c.value, int):
+                    c.number_format = "#,##0"
+                elif isinstance(c.value, str) and c.value[:1] in fills:
+                    c.fill = PatternFill("solid", fgColor=fills[c.value[:1]])
+
+        # عرض الأعمدة
+        for i, col in enumerate(data.columns, start=1):
+            longest = max([len(str(col))] + [len(str(v)) for v in data.iloc[:, i-1]])
+            ws.column_dimensions[get_column_letter(i)].width = min(longest + 4, 40)
+
+        # صف المجموع
+        if total_cols:
+            last = ws.max_row
+            tot  = last + 1
+            ws.cell(row=tot, column=1, value=tr("المجموع"))
+            for i, col in enumerate(data.columns, start=1):
+                if col in total_cols:
+                    L = get_column_letter(i)
+                    ws.cell(row=tot, column=i, value=f"=SUM({L}2:{L}{last})")
+            for c in ws[tot]:
+                c.font = Font(bold=True)
+                c.fill = PatternFill("solid", fgColor="E5E7EB")
+                c.alignment = center
+                c.border = border
+                c.number_format = "#,##0"
+    return buf.getvalue()
+
+
+
 def page_header(title, subtitle=""):
     c1, c2 = st.columns([1, 6])
     with c1:
@@ -727,6 +1179,10 @@ with st.spinner("🔄 جارٍ تهيئة النظام وتدريب النماذ
     model, model_name, all_results, metrics_df = initialize()
 
 df, products = load_data()
+CAT_BACK = {tr(c): c for c in products["category"].unique()}   # للرجوع إلى العربية عند الحفظ
+df = df.assign(name=df["name"].map(tr), category=df["category"].map(tr),
+               month_ar=df["month_ar"].map(tr))
+products = products.assign(name=products["name"].map(tr), category=products["category"].map(tr))
 needs_retrain, recent_mae = should_retrain(threshold_mae=6.0)
 
 # ==============================
@@ -749,22 +1205,27 @@ with st.sidebar:
 
     st.markdown("---")
 
+    lang_name = st.selectbox("🌐 Langue / Language / اللغة", list(LANGS.keys()), key="lang_name")
+    st.session_state["lang"] = LANGS[lang_name]
+    if st.session_state["lang"] != "ar":
+        st.markdown("<style>* { direction: ltr !important; }</style>",
+                    unsafe_allow_html=True)
+
     page = st.radio(
-        "اختر الصفحة",
-        ["🏠 الرئيسية","📊 التحليل الاستكشافي","🔮 التنبؤ بالمبيعات",
-         "🛒 قرار الشراء","📋 التقرير الشهري",
-         "🧠 أداء النماذج","⚡ التعلم من الأخطاء","➕ إدخال بيانات"],
+        "page",
+        PAGES,
+        format_func=lambda p: PAGE_LABELS[p][st.session_state["lang"]],
         label_visibility="collapsed"
     )
     st.markdown("---")
-    st.markdown("**⚙️ إعدادات**")
-    safety_stock  = st.slider("هامش الأمان",        10, 100, 30)
-    overstock_thr = st.slider("حد التراكم",         100, 300, 180)
-    lead_time     = st.slider("وقت التوريد (أيام)", 1,   7,   2)
+    st.markdown(f"**{tr('⚙️ إعدادات')}**")
+    safety_stock = st.slider(tr("هامش الأمان"), 10, 100, 30)
+    overstock_thr = st.slider(tr("حد التراكم"), 100, 300, 180)
+    lead_time = st.slider(tr("وقت التوريد (أيام)"), 1, 7, 2)
     st.markdown("---")
 
     # معلومات النموذج الحالي
-    st.markdown("**🤖 النموذج الحالي**")
+    st.markdown(f"**{tr('🤖 النموذج الحالي')}**")
     st.markdown(f"<span class='model-badge' style='background:#EFF6FF;color:#1E40AF'>"
                 f"✅ {model_name}</span>", unsafe_allow_html=True)
 
@@ -773,11 +1234,11 @@ with st.sidebar:
         st.metric("R²",  f"{all_results.get(model_name,{}).get('r2',0):.4f}")
 
     if needs_retrain:
-        st.warning(f"⚠️ خطأ متراكم: {recent_mae:.1f}\nيُنصح بإعادة التدريب")
-        if st.button("🔄 إعادة تدريب الآن"):
-            with st.spinner("جارٍ إعادة التدريب..."):
+        st.warning(f"{tr('⚠️ خطأ متراكم')}: {recent_mae:.1f}\n{tr('يُنصح بإعادة التدريب')}")
+        if st.button(tr("🔄 إعادة تدريب الآن")):
+            with st.spinner(tr("جارٍ إعادة التدريب...")):
                 all_results, model_name, model = retrain_models()
-            st.success("✅ تم إعادة التدريب!")
+            st.success(tr("✅ تم إعادة التدريب!"))
             st.rerun()
 
     st.markdown("---")
@@ -788,65 +1249,72 @@ with st.sidebar:
 # 🏠 الرئيسية
 # ==============================
 if page == "🏠 الرئيسية":
-    page_header(
-         "🏪 Khoukha Stock",
-        f"آخر تحديث: {df['date'].max().strftime('%Y-%m-%d')} | "
-        f"{df['product_id'].nunique()} منتج | {df['date'].nunique()} يوم | "
-        f"النموذج: {model_name}"
-    )
+    if page == "🏠 الرئيسية":
+        page_header(
+            "🏪 Khoukha Stock",
+            f"{tr('آخر تحديث')}: {df['date'].max().strftime('%Y-%m-%d')} | "
+            f"{df['product_id'].nunique()} {tr('منتج')} | {df['date'].nunique()} {tr('يوم')} | "
+            f"{tr('النموذج')}: {model_name}"
+        )
 
-    if needs_retrain:
-        alert(f"⚠️ النموذج يحتاج إعادة تدريب — متوسط الخطأ الأخير: {recent_mae:.1f}", "orange")
+        if needs_retrain:
+            alert(f"{tr('⚠️ النموذج يحتاج إعادة تدريب — متوسط الخطأ الأخير')}: {recent_mae:.1f}", "orange")
 
-    c1,c2,c3,c4 = st.columns(4)
-    with c1: kpi_card("إجمالي المبيعات",    f"{df['sales'].sum():,.0f}",       "وحدة 2024",  "blue")
-    with c2: kpi_card("إجمالي الإيرادات",   f"{df['revenue'].sum()/1e6:.2f}M", "د.ج 2024",   "green")
-    with c3: kpi_card("أيام نفاذ المخزون",  f"{df['is_stockout'].sum():,}",    "يوم × منتج", "red")
-    with c4: kpi_card("أيام تراكم المخزون", f"{df['is_overstock'].sum():,}",   "يوم × منتج", "orange")
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            kpi_card(tr("إجمالي المبيعات"), f"{df['sales'].sum():,.0f}", tr("وحدة 2024"), "blue")
+        with c2:
+            kpi_card(tr("إجمالي الإيرادات"), f"{df['revenue'].sum() / 1e6:.2f}M", tr("د.ج 2024"), "green")
+        with c3:
+            kpi_card(tr("أيام نفاذ المخزون"), f"{df['is_stockout'].sum():,}", tr("يوم × منتج"), "red")
+        with c4:
+            kpi_card(tr("أيام تراكم المخزون"), f"{df['is_overstock'].sum():,}", tr("يوم × منتج"), "orange")
 
-    st.markdown('<p class="section-title">📈 تطور المبيعات اليومية</p>', unsafe_allow_html=True)
-    daily = df.groupby("date")["sales"].sum().reset_index()
-    fig   = px.area(daily, x="date", y="sales", color_discrete_sequence=["#2563EB"])
-    fig.update_layout(**PLOT_CFG, height=300)
-    st.plotly_chart(fig, use_container_width=True)
+        st.markdown(f'<p class="section-title">{tr("📈 تطور المبيعات اليومية")}</p>', unsafe_allow_html=True)
+        daily = df.groupby("date")["sales"].sum().reset_index()
+        fig = px.area(daily, x="date", y="sales", color_discrete_sequence=["#2563EB"],
+                      labels={"date": tr("التاريخ"), "sales": tr("المبيعات")})
+        fig.update_layout(**PLOT_CFG, height=300)
+        st.plotly_chart(fig, use_container_width=True)
 
-    c1,c2 = st.columns(2)
-    with c1:
-        st.markdown('<p class="section-title">🏆 أفضل 10 منتجات</p>', unsafe_allow_html=True)
-        top10 = df.groupby("name")["sales"].sum().nlargest(10).reset_index()
-        fig2  = px.bar(top10, x="sales", y="name", orientation="h",
-                       color_discrete_sequence=["#2563EB"])
-        fig2.update_layout(**PLOT_CFG, height=360)
-        st.plotly_chart(fig2, use_container_width=True)
+        c1, c2 = st.columns(2)
+        with c1:
+            st.markdown(f'<p class="section-title">{tr("🏆 أفضل 10 منتجات")}</p>', unsafe_allow_html=True)
+            top10 = df.groupby("name")["sales"].sum().nlargest(10).reset_index()
+            fig2 = px.bar(top10, x="sales", y="name", orientation="h",
+                          color_discrete_sequence=["#2563EB"],
+                          labels={"sales": tr("المبيعات"), "name": tr("المنتج")})
+            fig2.update_layout(**PLOT_CFG, height=360)
+            st.plotly_chart(fig2, use_container_width=True)
 
-    with c2:
-        st.markdown('<p class="section-title">📦 الإيرادات حسب الفئة</p>', unsafe_allow_html=True)
-        cat  = df.groupby("category")["revenue"].sum().reset_index()
-        fig3 = px.pie(cat, values="revenue", names="category",
-                      color_discrete_sequence=px.colors.qualitative.Set2)
-        fig3.update_layout(margin=dict(t=10,b=10,l=10,r=10), height=360)
-        st.plotly_chart(fig3, use_container_width=True)
+        with c2:
+            st.markdown(f'<p class="section-title">{tr("📦 الإيرادات حسب الفئة")}</p>', unsafe_allow_html=True)
+            cat = df.groupby("category")["revenue"].sum().reset_index()
+            fig3 = px.pie(cat, values="revenue", names="category",
+                          color_discrete_sequence=px.colors.qualitative.Set2)
+            fig3.update_layout(margin=dict(t=10, b=10, l=10, r=10), height=360)
+            st.plotly_chart(fig3, use_container_width=True)
 
-    st.markdown('<p class="section-title">🚨 تنبيهات المخزون</p>', unsafe_allow_html=True)
-    latest = df.sort_values("date").groupby("product_id").last().reset_index()
-    found  = False
-    for _, r in latest[latest["stock"] < safety_stock].iterrows():
-        alert(f"⚠️ {r['name']} — مخزون منخفض: {int(r['stock'])} وحدة", "red"); found=True
-    for _, r in latest[latest["stock"] > overstock_thr].iterrows():
-        alert(f"📦 {r['name']} — تراكم: {int(r['stock'])} وحدة", "orange"); found=True
-    if not found:
-        alert("✅ جميع المنتجات في حالة آمنة", "green")
-
-
+        st.markdown(f'<p class="section-title">{tr("🚨 تنبيهات المخزون")}</p>', unsafe_allow_html=True)
+        latest = df.sort_values("date").groupby("product_id").last().reset_index()
+        found = False
+        for _, r in latest[latest["stock"] < safety_stock].iterrows():
+            alert(f"⚠️ {r['name']} — {tr('مخزون منخفض')}: {int(r['stock'])} {tr('وحدة')}", "red");
+            found = True
+        for _, r in latest[latest["stock"] > overstock_thr].iterrows():
+            alert(f"📦 {r['name']} — {tr('تراكم')}: {int(r['stock'])} {tr('وحدة')}", "orange");
+            found = True
+        if not found:
+            alert(tr("✅ جميع المنتجات في حالة آمنة"), "green")
 # ==============================
 # 📊 التحليل الاستكشافي
 # ==============================
 elif page == "📊 التحليل الاستكشافي":
-    page_header("📊 التحليل الاستكشافي")
-    tab1, tab2, tab3 = st.tabs(["📥 مبيعات / مشتريات","🆕 منتج جديد","🗑️ حذف منتج"])
+    page_header(tr("📊 التحليل الاستكشافي"))
+    tab1, tab2, tab3 = st.tabs([tr("📅 زمني"), tr("📦 مخزون"), tr("🗂️ فئات")])
 
     with tab1:
-        view = st.selectbox("عرض حسب", ["يومي","أسبوعي","شهري"])
+        view = st.selectbox(tr("عرض حسب"), ["يومي","أسبوعي","شهري"], format_func=tr)
         if view == "يومي":
             data = df.groupby("date")["sales"].sum().reset_index(); xc,yc="date","sales"
         elif view == "أسبوعي":
@@ -855,15 +1323,18 @@ elif page == "📊 التحليل الاستكشافي":
         else:
             data = df.groupby(["month","month_ar"])["sales"].sum().reset_index().sort_values("month")
             xc,yc="month_ar","sales"
-        fig_v = px.bar(data, x=xc, y=yc, color_discrete_sequence=["#2563EB"])
+        x_title = tr("الشهر") if xc == "month_ar" else tr("التاريخ")
+        fig_v = px.bar(data, x=xc, y=yc, color_discrete_sequence=["#2563EB"],
+                       labels={xc: x_title, yc: tr("المبيعات")})
         fig_v.update_layout(**PLOT_CFG, height=400)
         st.plotly_chart(fig_v, use_container_width=True)
 
         DAYS_AR = ["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
         weekly  = df.groupby("dayofweek")["sales"].mean().reset_index()
-        weekly["day_ar"] = weekly["dayofweek"].apply(lambda x: DAYS_AR[x])
+        weekly["day_ar"] = weekly["dayofweek"].apply(lambda x: tr(DAYS_AR[x]))
         fig_w = px.bar(weekly, x="day_ar", y="sales", color_discrete_sequence=["#16A34A"],
-                       title="متوسط المبيعات حسب يوم الأسبوع")
+                       title=tr("متوسط المبيعات حسب يوم الأسبوع"),
+                       labels={"day_ar": "", "sales": tr("المبيعات")})
         fig_w.update_layout(**PLOT_CFG, height=320)
         st.plotly_chart(fig_w, use_container_width=True)
 
@@ -875,27 +1346,29 @@ elif page == "📊 التحليل الاستكشافي":
         c1,c2 = st.columns(2)
         with c1:
             fig_so = px.bar(mb, x="month_ar", y="stockout_days",
-                            title="أيام نفاذ المخزون شهرياً",
-                            color_discrete_sequence=["#DC2626"])
+                            title=tr("أيام نفاذ المخزون شهرياً"),
+                            color_discrete_sequence=["#DC2626"],
+                            labels={"month_ar": tr("الشهر"), "stockout_days": tr("أيام نفاذ المخزون")})
             fig_so.update_layout(**PLOT_CFG, height=350)
             st.plotly_chart(fig_so, use_container_width=True)
         with c2:
             fig_ov = px.bar(mb, x="month_ar", y="overstock_days",
-                            title="أيام تراكم المخزون شهرياً",
-                            color_discrete_sequence=["#D97706"])
+                            title=tr("أيام تراكم المخزون شهرياً"),
+                            color_discrete_sequence=["#D97706"],
+                            labels={"month_ar": tr("الشهر"), "overstock_days": tr("أيام تراكم المخزون")})
             fig_ov.update_layout(**PLOT_CFG, height=350)
             st.plotly_chart(fig_ov, use_container_width=True)
 
-        sel = st.selectbox("تطور المخزون لمنتج محدد", products["name"].tolist(), key="eda_p")
+        sel = st.selectbox(tr("تطور المخزون لمنتج محدد"), products["name"].tolist(), key="eda_p")
         pid = int(products[products["name"]==sel]["id"].values[0])
         ds  = df[df["product_id"]==pid]
         fig_stk = go.Figure()
         fig_stk.add_trace(go.Scatter(x=ds["date"],y=ds["stock"],fill="tozeroy",
-                                     name="المخزون",line=dict(color="#2563EB",width=2)))
+                                     name=tr("المخزون"),line=dict(color="#2563EB",width=2)))
         fig_stk.add_trace(go.Scatter(x=ds["date"],y=ds["sales"],
-                                     name="المبيعات",line=dict(color="#DC2626",width=1.5)))
+                                     name=tr("المبيعات"),line=dict(color="#DC2626",width=1.5)))
         fig_stk.add_hline(y=safety_stock,line_dash="dash",line_color="#6B7280",
-                          annotation_text=f"هامش الأمان ({safety_stock})")
+                          annotation_text=f"{tr('هامش الأمان')} ({safety_stock})")
         fig_stk.update_layout(**PLOT_CFG, height=380)
         st.plotly_chart(fig_stk, use_container_width=True)
 
@@ -903,9 +1376,10 @@ elif page == "📊 التحليل الاستكشافي":
         cd = df.groupby("category").agg(
             revenue=("revenue","sum"),stockout=("is_stockout","sum")).reset_index()
         fig_c = px.bar(cd, x="category", y="revenue", color="stockout",
-                       title="الإيراد وأيام النفاذ حسب الفئة",
+                       title=tr("الإيراد وأيام النفاذ حسب الفئة"),
                        color_continuous_scale="Reds",
-                       labels={"revenue":"الإيراد","stockout":"أيام النفاذ"})
+                       labels={"revenue": tr("الإيراد"), "stockout": tr("أيام النفاذ"),
+                               "category": tr("الفئة")})
         fig_c.update_layout(**PLOT_CFG, height=420)
         st.plotly_chart(fig_c, use_container_width=True)
 
@@ -914,62 +1388,62 @@ elif page == "📊 التحليل الاستكشافي":
 # 🔮 التنبؤ بالمبيعات
 # ==============================
 elif page == "🔮 التنبؤ بالمبيعات":
-    page_header("🔮 التنبؤ بالمبيعات",
-                f"النموذج المستخدم: {model_name} | مع تصحيح الأخطاء التكيفي")
+    page_header(tr("🔮 التنبؤ بالمبيعات"),
+                f"{tr('النموذج المستخدم')}: {model_name} | {tr('مع تصحيح الأخطاء التكيفي')}")
 
-    sel = st.selectbox("اختر منتجاً", products["name"].tolist())
+    sel = st.selectbox(tr("اختر منتجاً"), products["name"].tolist())
     pid = int(products[products["name"]==sel]["id"].values[0])
     preds, last_stock, last_date, corr = adaptive_predict(df, pid, model, model_name, safety_stock)
 
     tf  = sum(preds); avd = np.mean(preds); gap = last_stock - tf
 
-    if gap < 0:              status,slevel = "🔴 خطر نفاذ","red"
+    if gap < 0:                    status,slevel = "🔴 خطر نفاذ","red"
     elif last_stock>overstock_thr: status,slevel = "🟠 تراكم","orange"
-    elif gap < safety_stock: status,slevel = "🟡 تحذير","yellow"
-    else:                    status,slevel = "🟢 آمن","green"
+    elif gap < safety_stock:       status,slevel = "🟡 تحذير","yellow"
+    else:                          status,slevel = "🟢 آمن","green"
 
     if corr != 0:
-        alert(f"🧠 تصحيح الخطأ التكيفي مُطبَّق: {corr:+.1f} وحدة/يوم (بناءً على الأخطاء السابقة)", "blue")
+        alert(f"{tr('🧠 تصحيح الخطأ التكيفي مُطبَّق')}: {corr:+.1f} {tr('وحدة/يوم')} {tr('(بناءً على الأخطاء السابقة)')}", "blue")
 
-    alert(f"{status} — المخزون: {int(last_stock)} | التوقع: {tf:.1f} | الفجوة: {gap:.1f}", slevel)
+    alert(f"{tr(status)} — {tr('المخزون')}: {int(last_stock)} | {tr('التوقع')}: {tf:.1f} | {tr('الفجوة')}: {gap:.1f}", slevel)
 
     c1,c2,c3,c4 = st.columns(4)
-    with c1: kpi_card("المخزون الحالي", f"{int(last_stock)}", "وحدة",        "blue")
-    with c2: kpi_card("إجمالي التوقع",  f"{tf:.1f}",         "7 أيام",       "green" if gap>0 else "red")
-    with c3: kpi_card("متوسط يومي",     f"{avd:.1f}",        "وحدة/يوم",     "blue")
-    with c4: kpi_card("تصحيح الخطأ",   f"{corr:+.1f}",      "وحدة تكيفي",   "purple")
+    with c1: kpi_card(tr("المخزون الحالي"), f"{int(last_stock)}", tr("وحدة"),       "blue")
+    with c2: kpi_card(tr("إجمالي التوقع"),  f"{tf:.1f}",         tr("7 أيام"),      "green" if gap>0 else "red")
+    with c3: kpi_card(tr("متوسط يومي"),     f"{avd:.1f}",        tr("وحدة/يوم"),    "blue")
+    with c4: kpi_card(tr("تصحيح الخطأ"),    f"{corr:+.1f}",      tr("وحدة تكيفي"),  "purple")
 
     days  = [(last_date+pd.Timedelta(days=i+1)).strftime("%a %d/%m") for i in range(7)]
     fig_f = go.Figure()
     fig_f.add_trace(go.Bar(
         x=days, y=preds,
         marker_color=["#DC2626" if p>last_stock/7 else "#2563EB" for p in preds],
-        text=[f"{p:.1f}" for p in preds], textposition="outside", name="التوقع"
+        text=[f"{p:.1f}" for p in preds], textposition="outside", name=tr("التوقع")
     ))
     fig_f.add_hline(y=last_stock/7, line_dash="dot", line_color="#16A34A",
-                    annotation_text="المخزون ÷ 7")
-    fig_f.update_layout(**PLOT_CFG, title=f"التوقع اليومي — {sel} ({model_name})", height=380)
+                    annotation_text=tr("المخزون ÷ 7"))
+    fig_f.update_layout(**PLOT_CFG, title=f"{tr('التوقع اليومي')} — {sel} ({model_name})", height=380)
     st.plotly_chart(fig_f, use_container_width=True)
 
-    st.markdown('<p class="section-title">مقارنة جميع المنتجات</p>', unsafe_allow_html=True)
-    with st.spinner("جارٍ الحساب..."):
+    st.markdown(f'<p class="section-title">{tr("مقارنة جميع المنتجات")}</p>', unsafe_allow_html=True)
+    with st.spinner(tr("جارٍ الحساب...")):
         all_df = build_all_forecasts(df, products, model, model_name, safety_stock, overstock_thr)
 
     all_s = all_df.sort_values("الفجوة")
     fig_all = go.Figure()
-    fig_all.add_trace(go.Bar(name="المخزون",x=all_s["المنتج"],y=all_s["المخزون"],
-                              marker_color="#2563EB",opacity=0.8))
-    fig_all.add_trace(go.Bar(name="التوقع 7 أيام",x=all_s["المنتج"],y=all_s["التوقع"],
-                              marker_color="#DC2626",opacity=0.8))
+    fig_all.add_trace(go.Bar(name=tr("المخزون"), x=all_s["المنتج"], y=all_s["المخزون"],
+                             marker_color="#2563EB", opacity=0.8))
+    fig_all.add_trace(go.Bar(name=tr("التوقع 7 أيام"), x=all_s["المنتج"], y=all_s["التوقع"],
+                             marker_color="#DC2626", opacity=0.8))
     fig_all.update_layout(**PLOT_CFG, barmode="group", xaxis_tickangle=-45, height=460,
-                           legend=dict(orientation="h",yanchor="bottom",y=1.02))
+                          legend=dict(orientation="h", yanchor="bottom", y=1.02))
     st.plotly_chart(fig_all, use_container_width=True)
 
-    days_lbl = ["ي1","ي2","ي3","ي4","ي5","ي6","ي7"]
+    days_lbl = [f"{tr('ي')}{i}" for i in range(1, 8)]
     n_cols   = 5
     n_rows   = int(np.ceil(len(all_df)/n_cols))
     fig_grid = make_subplots(rows=n_rows, cols=n_cols,
-                              subplot_titles=list(all_df["المنتج"]))
+                             subplot_titles=list(all_df["المنتج"]))
     for idx, row in all_df.reset_index(drop=True).iterrows():
         r = idx//n_cols+1; c = idx%n_cols+1
         color = COLOR_MAP.get(row["الحالة"],"#6B7280")
@@ -980,20 +1454,22 @@ elif page == "🔮 التنبؤ بالمبيعات":
             row=r, col=c
         )
     fig_grid.update_layout(height=n_rows*200, paper_bgcolor="white",
-                            plot_bgcolor="white", margin=dict(t=60,b=20,l=20,r=20))
+                           plot_bgcolor="white", margin=dict(t=60,b=20,l=20,r=20))
     st.plotly_chart(fig_grid, use_container_width=True)
-    st.dataframe(all_s[["المنتج","الفئة","المخزون","التوقع","متوسط يومي",
-                          "تصحيح الخطأ","الفجوة","الحالة"]],
-                 use_container_width=True, hide_index=True)
 
+    show = all_s[["المنتج","الفئة","المخزون","التوقع","متوسط يومي",
+                  "تصحيح الخطأ","الفجوة","الحالة"]].copy()
+    show["الحالة"] = show["الحالة"].map(tr)
+    show = show.rename(columns=tr)
+    st.dataframe(show, use_container_width=True, hide_index=True)
 
 # ==============================
 # 🛒 قرار الشراء
 # ==============================
 elif page == "🛒 قرار الشراء":
-    page_header("🛒 قرار الشراء الذكي")
+    page_header(tr("🛒 قرار الشراء الذكي"))
 
-    with st.spinner("جارٍ الحساب..."):
+    with st.spinner(tr("جارٍ الحساب...")):
         all_df = build_all_forecasts(df, products, model, model_name, safety_stock, overstock_thr)
 
     decisions = []
@@ -1018,14 +1494,16 @@ elif page == "🛒 قرار الشراء":
     dec = dec.sort_values(["_s","التكلفة"],ascending=[True,False]).drop(columns="_s")
 
     c1,c2,c3,c4 = st.columns(4)
-    with c1: kpi_card("إجمالي الطلبات",f"{dec['الكمية للطلب'].sum():,}",   "وحدة","blue")
-    with c2: kpi_card("إجمالي التكلفة",f"{dec['التكلفة'].sum():,.0f}",       "د.ج", "orange")
-    with c3: kpi_card("خسائر النفاذ",  f"{dec['خسارة النفاذ'].sum():,.0f}", "د.ج", "red")
-    with c4: kpi_card("منتجات عاجلة",  f"{(dec['الأولوية']=='🔴 عاجل جداً').sum()}","منتج","red")
+    with c1: kpi_card(tr("إجمالي الطلبات"), f"{dec['الكمية للطلب'].sum():,}",  tr("وحدة"), "blue")
+    with c2: kpi_card(tr("إجمالي التكلفة"), f"{dec['التكلفة'].sum():,.0f}",     tr("د.ج"),  "orange")
+    with c3: kpi_card(tr("خسائر النفاذ"),   f"{dec['خسارة النفاذ'].sum():,.0f}", tr("د.ج"),  "red")
+    with c4: kpi_card(tr("منتجات عاجلة"),   f"{(dec['الأولوية']=='🔴 عاجل جداً').sum()}", tr("منتج"), "red")
 
-    fp = st.multiselect("فلترة حسب الأولوية", dec["الأولوية"].unique().tolist(),
-                         default=dec["الأولوية"].unique().tolist())
-    st.dataframe(dec[dec["الأولوية"].isin(fp)], use_container_width=True, hide_index=True)
+    fp = st.multiselect(tr("فلترة حسب الأولوية"), dec["الأولوية"].unique().tolist(),
+                        default=dec["الأولوية"].unique().tolist(), format_func=tr)
+    shown = dec[dec["الأولوية"].isin(fp)].copy()
+    shown["الأولوية"] = shown["الأولوية"].map(tr)
+    st.dataframe(shown.rename(columns=tr), use_container_width=True, hide_index=True)
 
     COLOR_PRI = {"🔴 عاجل جداً":"#DC2626","🟡 مطلوب":"#CA8A04",
                  "🟠 تراكم":"#D97706","🟢 آمن":"#16A34A"}
@@ -1035,57 +1513,69 @@ elif page == "🛒 قرار الشراء":
         marker_color=[COLOR_PRI.get(p,"#6B7280") for p in oo["الأولوية"]],
         text=oo["الكمية للطلب"],textposition="outside"
     ))
-    fig_d.update_layout(**PLOT_CFG,title="الكمية المطلوب طلبها",height=520)
+    fig_d.update_layout(**PLOT_CFG,title=tr("الكمية المطلوب طلبها"),height=520)
     st.plotly_chart(fig_d, use_container_width=True)
 
-    csv = dec.to_csv(index=False,encoding="utf-8-sig").encode("utf-8-sig")
-    st.download_button("⬇️ تحميل جدول القرارات CSV",csv,"قرارات_الشراء.csv","text/csv")
+    out = dec.copy()
+    out["الأولوية"] = out["الأولوية"].map(tr)
+    out = out.rename(columns=tr)
+    xls = to_excel_bytes(
+        out,
+        sheet_name=tr("جدول قرارات الشراء"),
+        total_cols=[tr("الكمية للطلب"), tr("التكلفة"), tr("خسارة النفاذ"), tr("تكلفة التراكم")]
+    )
+    st.download_button(
+        tr("⬇️ تحميل جدول القرارات Excel"),
+        xls,
+        "purchase_decisions.xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
 
 
 # ==============================
 # 📋 التقرير الشهري
 # ==============================
 elif page == "📋 التقرير الشهري":
-    page_header("📋 التقرير الشهري")
+    page_header(tr("📋 التقرير الشهري"))
     m = build_monthly(df, overstock_thr)
 
     c1,c2,c3,c4 = st.columns(4)
-    with c1: kpi_card("إجمالي المبيعات",      f"{m['total_sales'].sum():,.0f}",      "وحدة","blue")
-    with c2: kpi_card("إجمالي الإيرادات",     f"{m['total_revenue'].sum()/1e6:.2f}M","د.ج", "green")
-    with c3: kpi_card("إجمالي خسارة النفاذ",  f"{m['lost_revenue'].sum():,.0f}",     "د.ج", "red")
-    with c4: kpi_card("إجمالي تكلفة التراكم", f"{m['holding_cost'].sum():,.0f}",     "د.ج", "orange")
+    with c1: kpi_card(tr("إجمالي المبيعات"),      f"{m['total_sales'].sum():,.0f}",       tr("وحدة"), "blue")
+    with c2: kpi_card(tr("إجمالي الإيرادات"),     f"{m['total_revenue'].sum()/1e6:.2f}M", tr("د.ج"),  "green")
+    with c3: kpi_card(tr("إجمالي خسارة النفاذ"),  f"{m['lost_revenue'].sum():,.0f}",      tr("د.ج"),  "red")
+    with c4: kpi_card(tr("إجمالي تكلفة التراكم"), f"{m['holding_cost'].sum():,.0f}",      tr("د.ج"),  "orange")
 
     fig1 = make_subplots(specs=[[{"secondary_y":True}]])
-    fig1.add_trace(go.Bar(x=m["month_ar"],y=m["total_sales"],name="المبيعات",
+    fig1.add_trace(go.Bar(x=m["month_ar"],y=m["total_sales"],name=tr("المبيعات"),
                           marker_color="#2563EB",opacity=0.8), secondary_y=False)
-    fig1.add_trace(go.Scatter(x=m["month_ar"],y=m["avg_stock"],name="متوسط المخزون",
+    fig1.add_trace(go.Scatter(x=m["month_ar"],y=m["avg_stock"],name=tr("متوسط المخزون"),
                               line=dict(color="#16A34A",width=3),mode="lines+markers"),
                    secondary_y=True)
-    fig1.update_layout(**PLOT_CFG,title="تطور المبيعات والمخزون شهرياً",height=400)
-    fig1.update_yaxes(title_text="المبيعات",secondary_y=False)
-    fig1.update_yaxes(title_text="المخزون", secondary_y=True)
+    fig1.update_layout(**PLOT_CFG,title=tr("تطور المبيعات والمخزون شهرياً"),height=400)
+    fig1.update_yaxes(title_text=tr("المبيعات"),secondary_y=False)
+    fig1.update_yaxes(title_text=tr("المخزون"), secondary_y=True)
     st.plotly_chart(fig1, use_container_width=True)
 
     c1,c2 = st.columns(2)
     with c1:
         fig2 = go.Figure()
         fig2.add_trace(go.Bar(x=m["month_ar"],y=m["stockout_days"],
-                               name="أيام النفاذ",marker_color="#DC2626"))
+                              name=tr("أيام النفاذ"),marker_color="#DC2626"))
         fig2.add_trace(go.Bar(x=m["month_ar"],y=m["overstock_days"],
-                               name="أيام التراكم",marker_color="#D97706"))
+                              name=tr("أيام التراكم"),marker_color="#D97706"))
         fig2.update_layout(**PLOT_CFG,barmode="group",
-                            title="أيام النفاذ والتراكم شهرياً",height=380)
+                           title=tr("أيام النفاذ والتراكم شهرياً"),height=380)
         st.plotly_chart(fig2, use_container_width=True)
     with c2:
         fig3 = go.Figure()
         fig3.add_trace(go.Bar(x=m["month_ar"],y=m["total_revenue"]/1e3,
-                               name="الإيراد",marker_color="#2563EB",opacity=0.8))
+                              name=tr("الإيراد"),marker_color="#2563EB",opacity=0.8))
         fig3.add_trace(go.Bar(x=m["month_ar"],y=m["net_profit"]/1e3,
-                               name="صافي الربح",marker_color="#16A34A",opacity=0.8))
+                              name=tr("صافي الربح"),marker_color="#16A34A",opacity=0.8))
         fig3.add_trace(go.Bar(x=m["month_ar"],y=m["total_loss"]/1e3,
-                               name="الخسائر",marker_color="#DC2626",opacity=0.8))
+                              name=tr("الخسائر"),marker_color="#DC2626",opacity=0.8))
         fig3.update_layout(**PLOT_CFG,barmode="group",
-                            title="الإيراد / الربح / الخسائر (×1000)",height=380)
+                           title=tr("الإيراد / الربح / الخسائر (×1000)"),height=380)
         st.plotly_chart(fig3, use_container_width=True)
 
     fig5 = go.Figure(go.Bar(
@@ -1093,65 +1583,39 @@ elif page == "📋 التقرير الشهري":
         marker_color=["#16A34A" if v>=0 else "#DC2626" for v in m["profit_pct"]],
         text=m["profit_pct"].apply(lambda x: f"{x:.1f}%"),textposition="outside"
     ))
-    fig5.update_layout(**PLOT_CFG,title="هامش الربح الشهري %",height=320)
+    fig5.update_layout(**PLOT_CFG,title=tr("هامش الربح الشهري %"),height=320)
     st.plotly_chart(fig5, use_container_width=True)
 
     tbl = m[["month_ar","total_sales","avg_stock","stockout_days","overstock_days",
-              "total_revenue","lost_revenue","holding_cost","net_profit","profit_pct"]].copy()
-    tbl.columns = ["الشهر","المبيعات","متوسط المخزون","أيام النفاذ","أيام التراكم",
-                   "الإيراد","خسارة النفاذ","تكلفة التراكم","صافي الربح","هامش الربح%"]
+             "total_revenue","lost_revenue","holding_cost","net_profit","profit_pct"]].copy()
+    tbl.columns = [tr(c) for c in ["الشهر","المبيعات","متوسط المخزون","أيام النفاذ","أيام التراكم",
+                                   "الإيراد","خسارة النفاذ","تكلفة التراكم","صافي الربح","هامش الربح%"]]
     st.dataframe(tbl.style.format({
-        "المبيعات":"{:,.0f}","متوسط المخزون":"{:.1f}","الإيراد":"{:,.0f}",
-        "خسارة النفاذ":"{:,.0f}","تكلفة التراكم":"{:,.0f}",
-        "صافي الربح":"{:,.0f}","هامش الربح%":"{:.1f}%",
+        tr("المبيعات"):"{:,.0f}", tr("متوسط المخزون"):"{:.1f}", tr("الإيراد"):"{:,.0f}",
+        tr("خسارة النفاذ"):"{:,.0f}", tr("تكلفة التراكم"):"{:,.0f}",
+        tr("صافي الربح"):"{:,.0f}", tr("هامش الربح%"):"{:.1f}%",
     }), use_container_width=True, hide_index=True)
 
-    from io import BytesIO
-    from openpyxl.styles import Font, PatternFill, Alignment
-    from openpyxl.utils import get_column_letter
-
-    buf = BytesIO()
-    with pd.ExcelWriter(buf, engine="openpyxl") as writer:
-        tbl.to_excel(writer, index=False, sheet_name="التقرير الشهري")
-        ws = writer.sheets["التقرير الشهري"]
-        ws.sheet_view.rightToLeft = True  # اتجاه الورقة من اليمين لليسار
-        ws.freeze_panes = "A2"  # تثبيت صف العناوين
-
-        center = Alignment(horizontal="center", vertical="center")
-        head_fill = PatternFill("solid", fgColor="1E3A8A")
-        for c in ws[1]:
-            c.font = Font(bold=True, color="FFFFFF")
-            c.fill = head_fill
-            c.alignment = center
-
-        for i, col in enumerate(tbl.columns, start=1):
-            ws.column_dimensions[get_column_letter(i)].width = max(14, len(str(col)) + 4)
-
-        for row in ws.iter_rows(min_row=2):
-            for c in row:
-                c.alignment = center
-                if isinstance(c.value, float):
-                    c.number_format = "#,##0.0"
-                elif isinstance(c.value, int):
-                    c.number_format = "#,##0"
-
+    xls2 = to_excel_bytes(
+        tbl,
+        sheet_name=tr("التقرير الشهري"),
+        total_cols=[tr("المبيعات"), tr("أيام النفاذ"), tr("أيام التراكم"), tr("الإيراد"),
+                    tr("خسارة النفاذ"), tr("تكلفة التراكم"), tr("صافي الربح")]
+    )
     st.download_button(
-        "⬇️ تحميل التقرير Excel",
-        buf.getvalue(),
-        "التقرير_الشهري.xlsx",
+        tr("⬇️ تحميل التقرير Excel"),
+        xls2,
+        "monthly_report.xlsx",
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
-
 # ==============================
 # 🧠 أداء النماذج
 # ==============================
 elif page == "🧠 أداء النماذج":
-    page_header("🧠 أداء النماذج", "مقارنة بين ML + Deep Learning + SVM")
+    page_header(tr("🧠 أداء النماذج"), tr("مقارنة بين ML + Deep Learning + SVM"))
 
-    # جدول المقارنة
-    st.markdown('<p class="section-title">مقارنة النماذج</p>', unsafe_allow_html=True)
+    st.markdown(f'<p class="section-title">{tr("مقارنة النماذج")}</p>', unsafe_allow_html=True)
 
-    # تلوين أفضل نموذج
     def highlight_best(s):
         is_min = s == s.min()
         return ["background-color:#D1FAE5;font-weight:bold" if v else "" for v in is_min]
@@ -1159,6 +1623,7 @@ elif page == "🧠 أداء النماذج":
     display_metrics = metrics_df.copy()
     if "النموذج" in display_metrics.columns:
         display_metrics = display_metrics.set_index("النموذج")
+    display_metrics.index.name = tr("النموذج")
 
     st.dataframe(
         display_metrics.style
@@ -1167,9 +1632,8 @@ elif page == "🧠 أداء النماذج":
         use_container_width=True
     )
 
-    alert(f"✅ النموذج المختار: {model_name} (أقل MAE)", "green")
+    alert(f"{tr('✅ النموذج المختار')}: {model_name} {tr('(أقل MAE)')}", "green")
 
-    # رسم مقارنة MAE
     fig_cmp = go.Figure()
     colors_cmp = ["#16A34A" if n==model_name else "#2563EB"
                   for n in metrics_df["النموذج"]]
@@ -1180,11 +1644,10 @@ elif page == "🧠 أداء النماذج":
         textposition="outside"
     ))
     fig_cmp.update_layout(**PLOT_CFG,
-                           title="مقارنة MAE بين النماذج (أقل = أفضل)",
-                           xaxis_title="النموذج", yaxis_title="MAE", height=400)
+                          title=tr("مقارنة MAE بين النماذج (أقل = أفضل)"),
+                          xaxis_title=tr("النموذج"), yaxis_title="MAE", height=400)
     st.plotly_chart(fig_cmp, use_container_width=True)
 
-    # رسم R²
     fig_r2 = go.Figure()
     fig_r2.add_trace(go.Bar(
         x=metrics_df["النموذج"], y=metrics_df["R²"],
@@ -1194,184 +1657,217 @@ elif page == "🧠 أداء النماذج":
         textposition="outside"
     ))
     fig_r2.update_layout(**PLOT_CFG,
-                          title="مقارنة R² بين النماذج (أعلى = أفضل)",
-                          xaxis_title="النموذج", yaxis_title="R²", height=400)
+                         title=tr("مقارنة R² بين النماذج (أعلى = أفضل)"),
+                         xaxis_title=tr("النموذج"), yaxis_title="R²", height=400)
     st.plotly_chart(fig_r2, use_container_width=True)
 
-    # إصدارات النموذج
-    st.markdown('<p class="section-title">سجل إصدارات النموذج</p>', unsafe_allow_html=True)
+    st.markdown(f'<p class="section-title">{tr("سجل إصدارات النموذج")}</p>', unsafe_allow_html=True)
     conn = sqlite3.connect(DB_PATH)
     versions = pd.read_sql("SELECT * FROM model_versions ORDER BY id DESC", conn)
     conn.close()
     if len(versions) > 0:
-        st.dataframe(versions[["version","mae","rmse","r2","n_samples","notes","trained_at"]],
-                     use_container_width=True, hide_index=True)
+        v = versions[["version","mae","rmse","r2","n_samples","notes","trained_at"]].copy()
+        v["notes"] = v["notes"].str.replace("أفضل نموذج", tr("أفضل نموذج"), regex=False)
+        v.columns = [tr("الإصدار"), "MAE", "RMSE", "R²", tr("عدد العينات"),
+                     tr("ملاحظات"), tr("تاريخ التدريب")]
+        st.dataframe(v, use_container_width=True, hide_index=True)
     else:
-        alert("لا توجد إصدارات مسجّلة بعد", "blue")
+        alert(tr("لا توجد إصدارات مسجّلة بعد"), "blue")
 
-    # زر إعادة تدريب يدوي
-    st.markdown('<p class="section-title">إعادة تدريب يدوي</p>', unsafe_allow_html=True)
-    if st.button("🔄 إعادة تدريب جميع النماذج من الصفر"):
-        with st.spinner("جارٍ إعادة التدريب..."):
+    st.markdown(f'<p class="section-title">{tr("إعادة تدريب يدوي")}</p>', unsafe_allow_html=True)
+    if st.button(tr("🔄 إعادة تدريب جميع النماذج من الصفر")):
+        with st.spinner(tr("جارٍ إعادة التدريب...")):
             new_results, new_name, new_model = retrain_models()
-        st.success(f"✅ تم إعادة التدريب! أفضل نموذج: {new_name}")
+        st.success(f"{tr('✅ تم إعادة التدريب! أفضل نموذج')}: {new_name}")
         st.rerun()
-
 
 # ==============================
 # ⚡ التعلم من الأخطاء
 # ==============================
 elif page == "⚡ التعلم من الأخطاء":
-    page_header("⚡ نظام التعلم من الأخطاء",
-                "تتبع التنبؤات والأخطاء وإعادة التدريب التكيفي")
+    page_header(tr("⚡ نظام التعلم من الأخطاء"),
+                tr("تتبع التنبؤات والأخطاء وإعادة التدريب التكيفي"))
 
     df_log = get_error_analysis()
+    if len(df_log) > 0:
+        df_log["name"] = df_log["name"].map(tr)
+
+    flash_err = st.session_state.pop("flash_err", None)
+    if flash_err:
+        alert(*flash_err)
 
     if len(df_log) == 0:
-        alert("لا توجد بيانات أخطاء بعد. قم بإدخال بيانات فعلية لمقارنتها بالتنبؤات.", "blue")
+        alert(tr("لا توجد بيانات أخطاء بعد. قم بإدخال بيانات فعلية لمقارنتها بالتنبؤات."), "blue")
     else:
-        # KPIs الأخطاء
         c1,c2,c3,c4 = st.columns(4)
-        with c1: kpi_card("متوسط الخطأ (MAE)", f"{df_log['error'].mean():.2f}", "وحدة", "orange")
-        with c2: kpi_card("أكبر خطأ",           f"{df_log['error'].max():.2f}",  "وحدة", "red")
-        with c3: kpi_card("أصغر خطأ",           f"{df_log['error'].min():.2f}",  "وحدة", "green")
-        with c4: kpi_card("عدد التنبؤات",        f"{len(df_log)}",               "سجل",  "blue")
+        with c1: kpi_card(tr("متوسط الخطأ (MAE)"), f"{df_log['error'].mean():.2f}", tr("وحدة"), "orange")
+        with c2: kpi_card(tr("أكبر خطأ"),          f"{df_log['error'].max():.2f}",  tr("وحدة"), "red")
+        with c3: kpi_card(tr("أصغر خطأ"),          f"{df_log['error'].min():.2f}",  tr("وحدة"), "green")
+        with c4: kpi_card(tr("عدد التنبؤات"),       f"{len(df_log)}",               tr("سجل"),  "blue")
 
         if needs_retrain:
-            alert(f"⚠️ الخطأ الأخير ({recent_mae:.1f}) تجاوز الحد. يُنصح بإعادة التدريب!", "orange")
+            alert(f"{tr('⚠️ الخطأ الأخير')} ({recent_mae:.1f}) {tr('تجاوز الحد. يُنصح بإعادة التدريب!')}", "orange")
         else:
-            alert(f"✅ النموذج يعمل بشكل جيد — متوسط الخطأ الأخير: {recent_mae:.1f}", "green")
+            alert(f"{tr('✅ النموذج يعمل بشكل جيد — متوسط الخطأ الأخير')}: {recent_mae:.1f}", "green")
 
-        # رسم تطور الخطأ
         fig_err = px.line(df_log, x="date", y="error", color="name",
-                          title="تطور الخطأ عبر الزمن لكل منتج")
+                          title=tr("تطور الخطأ عبر الزمن لكل منتج"),
+                          labels={"date": tr("التاريخ"), "error": tr("الخطأ"), "name": tr("المنتج")})
         fig_err.update_layout(**PLOT_CFG, height=400)
         st.plotly_chart(fig_err, use_container_width=True)
 
-        # رسم: فعلي vs متوقع
         fig_av = go.Figure()
         fig_av.add_trace(go.Scatter(x=df_log["date"], y=df_log["actual"],
-                                    mode="markers", name="فعلي",
+                                    mode="markers", name=tr("فعلي"),
                                     marker=dict(color="#16A34A", size=8)))
         fig_av.add_trace(go.Scatter(x=df_log["date"], y=df_log["predicted"],
-                                    mode="markers", name="متوقع",
+                                    mode="markers", name=tr("متوقع"),
                                     marker=dict(color="#2563EB", size=6, symbol="x")))
-        fig_av.update_layout(**PLOT_CFG, title="الفعلي مقابل المتوقع", height=380)
+        fig_av.update_layout(**PLOT_CFG, title=tr("الفعلي مقابل المتوقع"), height=380)
         st.plotly_chart(fig_av, use_container_width=True)
 
-        # أكثر المنتجات خطأ
-        st.markdown('<p class="section-title">أكثر المنتجات خطأً</p>', unsafe_allow_html=True)
+        st.markdown(f'<p class="section-title">{tr("أكثر المنتجات خطأً")}</p>', unsafe_allow_html=True)
         prod_err = df_log.groupby("name")["error"].mean().sort_values(ascending=False).reset_index()
         fig_pe   = px.bar(prod_err, x="error", y="name", orientation="h",
                           color_discrete_sequence=["#DC2626"],
-                          title="متوسط الخطأ لكل منتج")
+                          title=tr("متوسط الخطأ لكل منتج"),
+                          labels={"error": tr("الخطأ"), "name": tr("المنتج")})
         fig_pe.update_layout(**PLOT_CFG, height=450)
         st.plotly_chart(fig_pe, use_container_width=True)
 
-        st.dataframe(df_log[["name","date","predicted","actual","error","model_used"]],
-                     use_container_width=True, hide_index=True)
+        log_show = df_log[["name","date","predicted","actual","error","model_used"]].copy()
+        log_show.columns = [tr("المنتج"), tr("التاريخ"), tr("متوقع"), tr("فعلي"),
+                            tr("الخطأ"), tr("النموذج المستعمل")]
+        st.dataframe(log_show, use_container_width=True, hide_index=True)
 
-    # إدخال القيمة الفعلية لمقارنتها
-    st.markdown('<p class="section-title">إدخال قيمة فعلية لتصحيح التنبؤ</p>',
+    st.markdown(f'<p class="section-title">{tr("إدخال قيمة فعلية لتصحيح التنبؤ")}</p>',
                 unsafe_allow_html=True)
     c1,c2,c3 = st.columns(3)
     with c1:
-        sel_p2 = st.selectbox("المنتج", products["name"].tolist(), key="err_p")
+        sel_p2 = st.selectbox(tr("المنتج"), products["name"].tolist(), key="err_p")
         pid2   = int(products[products["name"]==sel_p2]["id"].values[0])
     with c2:
-        err_date = st.date_input("تاريخ التنبؤ", key="err_d")
+        err_date = st.date_input(tr("تاريخ التنبؤ"), key="err_d")
     with c3:
-        actual_val = st.number_input("المبيعات الفعلية", min_value=0, value=0, key="err_v")
+        actual_val = st.number_input(tr("المبيعات الفعلية"), min_value=0, value=0, key="err_v")
 
-    if st.button("✅ تسجيل القيمة الفعلية"):
-        update_actual_and_error(pid2, err_date, actual_val)
-        alert(f"✅ تم تسجيل القيمة الفعلية لـ {sel_p2} بتاريخ {err_date}", "green")
+    if st.button(tr("✅ تسجيل القيمة الفعلية")):
+        res = update_actual_and_error(pid2, err_date, actual_val)
+        if res:
+            st.session_state["flash_err"] = (
+                f"{tr('✅ تم تسجيل القيمة الفعلية لـ')} {sel_p2} {tr('بتاريخ')} {err_date} — "
+                f"{tr('متوقع')}: {res[0]:.1f} | {tr('فعلي')}: {int(actual_val)} | {tr('الخطأ')}: {res[1]:.1f}",
+                "green")
+        else:
+            st.session_state["flash_err"] = (
+                tr("⚠️ لا يوجد تنبؤ مسجّل لهذا المنتج في هذا التاريخ"), "orange")
         st.rerun()
-
 
 # ==============================
 # ➕ إدخال بيانات
 # ==============================
 elif page == "➕ إدخال بيانات":
-    page_header("➕ إدخال بيانات جديدة")
-    tab1, tab2, tab3 = st.tabs(["📥 مبيعات / مشتريات", "🆕 منتج جديد", "🗑️ حذف منتج"])
+    page_header(tr("➕ إدخال البيانات"))
+    ensure_barcode_column()
+
+    flash = st.session_state.pop("flash", None)
+    if flash:
+        alert(*flash)
+
+    tab1, tab2, tab3 = st.tabs([tr("📥 مبيعات / مشتريات"), tr("🆕 منتج جديد"), tr("🗑️ حذف منتج")])
+
+    # ---------- 1) مبيعات ومشتريات (مع الباركود) ----------
     with tab1:
-        c1,c2 = st.columns(2)
-        with c1:
-            sel_p = st.selectbox("المنتج",   products["name"].tolist(), key="ip")
-            inp_d = st.date_input("التاريخ", value=date.today(),        key="id_")
-        with c2:
-            inp_s = st.number_input("كمية المبيعات", min_value=0, value=0, key="is_")
-            inp_p = st.number_input("كمية الشراء",   min_value=0, value=0, key="iq_")
+        code = st.text_input(tr("🔖 الباركود (اختياري)"), key="bc_in",
+                             help=tr("اكتب الرقم أو مرّر الماسح الضوئي ثم Enter"))
+        found_pid = find_product_by_barcode(code) if code.strip() else None
 
-        if st.button("💾 حفظ البيانات"):
-            pid2  = int(products[products["name"]==sel_p]["id"].values[0])
-            conn2 = sqlite3.connect(DB_PATH)
-            cur2  = conn2.cursor()
-            cur2.execute("INSERT INTO sales(product_id,date,quantity) VALUES(?,?,?)",
-                         (pid2,str(inp_d),int(inp_s)))
-            cur2.execute("INSERT INTO purchases(product_id,date,quantity) VALUES(?,?,?)",
-                         (pid2,str(inp_d),int(inp_p)))
-            cur2.execute("SELECT stock FROM stock_daily WHERE product_id=? ORDER BY date DESC LIMIT 1",
-                         (pid2,))
-            last = cur2.fetchone()
-            ns   = max(0,(last[0] if last else 0)-inp_s+inp_p)
-            cur2.execute("INSERT INTO stock_daily(product_id,date,stock) VALUES(?,?,?)",
-                         (pid2,str(inp_d),ns))
-            conn2.commit(); conn2.close()
+        if found_pid is not None and (products["id"] == found_pid).any():
+            sel_p = products[products["id"] == found_pid]["name"].values[0]
+            alert(f"{tr('✅ تم التعرف على المنتج')}: {sel_p}", "green")
+        else:
+            sel_p = st.selectbox(tr("المنتج"), products["name"].tolist(), key="ip")
+            if code.strip():
+                alert(tr("⚠️ هذا الباركود غير مرتبط بأي منتج. اختر المنتج ثم اربطه."), "yellow")
+                if st.button(tr("🔗 ربط الباركود بهذا المنتج")):
+                    pid_link = int(products[products["name"] == sel_p]["id"].values[0])
+                    set_barcode(pid_link, code)
+                    st.cache_data.clear()
+                    st.session_state["flash"] = (f"{tr('✅ تم ربط الباركود بالمنتج')}: {sel_p}", "green")
+                    st.rerun()
 
-            # تحديث الأخطاء السابقة تلقائياً
-            update_actual_and_error(pid2, inp_d, inp_s)
+        c1, c2, c3 = st.columns(3)
+        with c1: inp_d = st.date_input(tr("التاريخ"), value=date.today(), key="id_")
+        with c2: inp_s = st.number_input(tr("كمية المبيعات"), min_value=0, value=0, key="is_")
+        with c3: inp_p = st.number_input(tr("كمية الشراء"),   min_value=0, value=0, key="iq_")
 
+        if st.button(tr("💾 حفظ البيانات")):
+            pid2 = int(products[products["name"] == sel_p]["id"].values[0])
+            # نتأكد أن التنبؤ مسجّل قبل الحفظ ليتم الربط
+            try:
+                adaptive_predict(df, pid2, model, model_name, safety_stock)
+            except Exception:
+                pass
+            save_day(pid2, inp_d, int(inp_s), int(inp_p))
+            res = update_actual_and_error(pid2, inp_d, int(inp_s))
             st.cache_data.clear()
-            alert(f"✅ تم حفظ بيانات {sel_p} بتاريخ {inp_d} وتحديث سجل الأخطاء", "green")
 
-            # تحقق من ضرورة إعادة التدريب
+            if res:
+                msg = (f"{tr('✅ تم الحفظ')} — {tr('متوقع')}: {res[0]:.1f} | "
+                       f"{tr('فعلي')}: {int(inp_s)} | {tr('الخطأ')}: {res[1]:.1f} — "
+                       f"{tr('تم تسجيله في التعلم من الأخطاء')}")
+                level = "green"
+            else:
+                msg = f"{tr('✅ تم الحفظ')}. {tr('لا يوجد تنبؤ مسجّل لهذا اليوم، لذلك لم يُسجَّل خطأ.')}"
+                level = "green"
+
             needs_r, curr_mae = should_retrain(threshold_mae=6.0)
             if needs_r:
-                alert(f"⚠️ الخطأ المتراكم ({curr_mae:.1f}) مرتفع — يُنصح بإعادة التدريب من صفحة النماذج", "orange")
+                msg += f" {tr('⚠️ الخطأ المتراكم')} ({curr_mae:.1f}) {tr('مرتفع، يُنصح بإعادة التدريب.')}"
+                level = "orange"
+            st.session_state["flash"] = (msg, level)
             st.rerun()
 
+    # ---------- 2) منتج جديد ----------
     with tab2:
-        c1,c2 = st.columns(2)
+        c1, c2 = st.columns(2)
         with c1:
-            nn = st.text_input("اسم المنتج", key="nn")
-            nc = st.selectbox("الفئة", products["category"].unique().tolist(), key="nc")
+            nn = st.text_input(tr("اسم المنتج"), key="nn")
+            nc = st.selectbox(tr("الفئة"), products["category"].unique().tolist(), key="nc")
+            nb = st.text_input(tr("🔖 الباركود (اختياري)"), key="nb")
         with c2:
-            np_ = st.number_input("السعر (د.ج)",       min_value=0.0, value=100.0, key="np_")
-            ns_ = st.number_input("المخزون الابتدائي", min_value=0,   value=100,   key="ns_")
+            np_ = st.number_input(tr("السعر (د.ج)"),       min_value=0.0, value=100.0, key="np_")
+            ns_ = st.number_input(tr("المخزون الابتدائي"), min_value=0,   value=100,   key="ns_")
 
-        if st.button("➕ إضافة المنتج"):
-            if nn.strip():
+        if st.button(tr("➕ إضافة المنتج")):
+            if not nn.strip():
+                alert(tr("⚠️ يرجى إدخال اسم المنتج"), "red")
+            elif nb.strip() and find_product_by_barcode(nb) is not None:
+                alert(tr("⚠️ هذا الباركود مستعمل لمنتج آخر"), "red")
+            else:
                 conn3 = sqlite3.connect(DB_PATH)
                 cur3  = conn3.cursor()
-                cur3.execute("INSERT INTO products(name,category,price) VALUES(?,?,?)",
-                             (nn.strip(),nc,np_))
+                cur3.execute("INSERT INTO products(name,category,price,barcode) VALUES(?,?,?,?)",
+                             (nn.strip(), CAT_BACK.get(nc, nc), np_, nb.strip() or None))
                 npid = cur3.lastrowid
                 cur3.execute("INSERT INTO stock_daily(product_id,date,stock) VALUES(?,?,?)",
-                             (npid,str(date.today()),ns_))
+                             (npid, str(date.today()), ns_))
                 conn3.commit(); conn3.close()
                 st.cache_data.clear()
-                alert(f"✅ تم إضافة المنتج: {nn}", "green")
+                st.session_state["flash"] = (f"{tr('✅ تم إضافة المنتج')}: {nn}", "green")
                 st.rerun()
-            else:
-                alert("⚠️ يرجى إدخال اسم المنتج", "red")
 
+    # ---------- 3) حذف منتج ----------
     with tab3:
-        if "deleted_msg" in st.session_state:
-            alert(st.session_state.pop("deleted_msg"), "green")
-
-        sel_d = st.selectbox("المنتج المراد حذفه", products["name"].tolist(), key="dp")
+        sel_d = st.selectbox(tr("المنتج المراد حذفه"), products["name"].tolist(), key="dp")
         pid_d = int(products[products["name"] == sel_d]["id"].values[0])
-
-        alert("⚠️ الحذف نهائي: يُحذف المنتج مع كل مبيعاته ومشترياته ومخزونه وسجل أخطائه.", "red")
-        ok = st.checkbox("أؤكد أني أريد حذف هذا المنتج نهائياً", key="del_ok")
-
-        if st.button("🗑️ حذف المنتج"):
+        alert(tr("⚠️ الحذف نهائي: يُحذف المنتج مع كل مبيعاته ومشترياته ومخزونه وسجل أخطائه."), "red")
+        ok = st.checkbox(tr("أؤكد أني أريد حذف هذا المنتج نهائياً"), key="del_ok")
+        if st.button(tr("🗑️ حذف المنتج")):
             if ok:
                 delete_product(pid_d)
                 st.cache_data.clear()
-                st.session_state["deleted_msg"] = f"✅ تم حذف المنتج: {sel_d}"
+                st.session_state["flash"] = (f"{tr('✅ تم حذف المنتج')}: {sel_d}", "green")
                 st.rerun()
             else:
-                alert("⚠️ ضع علامة التأكيد أولاً", "orange")
+                alert(tr("⚠️ ضع علامة التأكيد أولاً"), "orange")
